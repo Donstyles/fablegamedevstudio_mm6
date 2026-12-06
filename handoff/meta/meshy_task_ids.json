@@ -1,0 +1,36 @@
+{
+ "image_to_3d": {
+  "woman": "01a24cb1-82ae-744c-afcd-20b730508239",
+  "skeleton": "01a24cb1-824a-7779-a55e-11336dc65994",
+  "wolf": "01a24cb1-82c7-71e5-b1d9-511947f9e3ff",
+  "man": "01a24cb1-82d9-7695-bd97-cb8f470bee80",
+  "goblin": "01a24cb1-81ff-708f-98a0-c593d781a9e1",
+  "chief": "01a24cb1-823f-73db-982e-e116f1bfb2bb",
+  "spider": "01a24cb1-829a-772f-8c69-0d9ff2b6e96a",
+  "archer": "01a24cb3-7262-77bb-9582-95ec11b59c31",
+  "reeve": "01a24cb3-72f5-7134-96fd-2e8b7c5275ee",
+  "ogre": "01a24cb3-746d-7703-a25e-2098e3b55e12"
+ },
+ "rigging": {
+  "goblin": "01a24cb3-e9de-734e-9945-a4134f59d370",
+  "chief": "01a24cb3-ea13-70d9-b2ea-b729c8fa2ecf",
+  "skeleton": "01a24cb3-ea83-757b-80cb-10d63c61b16b",
+  "wolf": "01a24cb3-ea4b-7198-9b49-cc2ec80a0865",
+  "man": "01a24cb5-1c47-77a2-80ae-ff1040d26069",
+  "ogre": "01a24cb5-1c3b-7091-a012-e7a1f7802002",
+  "archer": "01a24cb5-1c33-7691-a381-108d772dc49f",
+  "reeve": "01a24cb5-1c2f-761b-9063-ef6f9d7d0750",
+  "woman": "01a24cb5-435e-7110-8057-f7cb173cca8a"
+ },
+ "animation": {
+  "goblin": "01a24cb4-3c66-761d-82fa-39bb7578bcb0",
+  "chief": "01a24cb4-a199-7165-9ec6-3535cbc3143c",
+  "skeleton": "01a24cb4-9a22-7109-b981-fbac20428046",
+  "wolf": "01a24cb4-9ffe-751d-bd8d-0f70c7e556b8",
+  "man": "01a24cb5-5820-731e-b565-80ce136f0415",
+  "ogre": "01a24cb5-6e98-7242-93f1-c96b0fb0f62d",
+  "archer": "01a24cb5-78e8-744e-94bd-531dc20b2d5d",
+  "reeve": "01a24cb5-79e2-71f4-b497-37df7e68707d",
+  "woman": "01a24cb6-1ab1-72e1-a197-74921cffcec2"
+ }
+}
