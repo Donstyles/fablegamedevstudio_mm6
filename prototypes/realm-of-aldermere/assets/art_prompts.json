@@ -1,0 +1,596 @@
+{
+ "c_goblin": {
+  "id": "01a24cae-fd7e-746d-a432-edb31b109f95",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: short wiry green-skinned goblin raider with long pointed ears, yellow eyes, snarling mouth with small fangs, patched brown leather jerkin with a strap across the chest, ragged loincloth, bare feet, a crude wooden club gripped in the right hand. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "p_warden": {
+  "id": "01a24cad-6ce7-709b-a77e-ac2f456ce8b8",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a stern medieval knight in his thirties, short dark beard, grey eyes, wearing a steel open-faced helmet and a mail coif over a grey gambeson, calm resolute expression looking at the camera, soft warm key light from the left, dark brown mottled painted backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred."
+ },
+ "t_grass": {
+  "id": "01a24caf-4438-77cd-9f5d-bd296e1ccb9d",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Top-down close photograph of a real lawn of short green meadow grass, fine blades, slightly uneven with a few yellower patches. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "c_wolf": {
+  "id": "01a24cae-fd6e-731d-a614-bf82c228cd7a",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: a large gaunt dire wolf standing on four legs, shaggy grey-brown fur, bared teeth, yellow eyes, hackles raised, seen from a three-quarter front view, whole animal visible. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_skeleton": {
+  "id": "01a24cae-fd70-73fc-b576-81bc0dbe9fc4",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: an undead miner: a yellowed human skeleton standing upright wearing a battered leather miner's cap and the rotten tatters of a shirt, a rusty pickaxe held in the right hand, empty eye sockets with a faint glow. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_archer": {
+  "id": "01a24cae-fd62-76b1-87c5-7f0765a50140",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: lean green-skinned goblin scout with long pointed ears and yellow eyes, wearing a dark green hooded cowl and a leather tunic, a quiver of arrows on the back, a short wooden bow held in the left hand, bare feet. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_chief": {
+  "id": "01a24cae-fd7a-75e2-b6c1-2ae25c1f1233",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: big muscular goblin war chief, dark green skin, tusks, wearing a horned iron helmet, spiked iron pauldrons, a red sash, fur boots, a round wooden shield with an iron boss strapped to the left arm and a heavy notched battle axe in the right hand. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_ogre": {
+  "id": "01a24cae-fd79-7026-aa77-06d86aae4e9b",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: a hulking fat ogre, three times the bulk of a man, sallow ochre skin, small head with a heavy brow and underbite, huge belly, a rough hide kilt and a leather strap over one shoulder, an enormous tree-trunk club in the right hand. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_spider": {
+  "id": "01a24caf-30ef-7303-9e8d-6f22731267d7",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: a giant cave spider the size of a dog, bloated dark purple abdomen with red markings, eight thick hairy legs spread wide, a cluster of red eyes, large fangs, seen from a three-quarter top front view, whole animal visible. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_reeve": {
+  "id": "01a24caf-32cd-75c1-9933-3012baac9909",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: a middle-aged medieval town reeve, stout, grey moustache, wearing a long blue wool coat with brass buttons, a wide belt, a soft blue cap with a feather, brown boots, empty hands. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_man": {
+  "id": "01a24caf-3493-7747-996d-b7c8542e91f8",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: a medieval townsman, lean farmer in his forties, short brown hair, wearing a cream linen shirt, brown wool vest, dark trousers, leather shoes, a straw hat, empty hands. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "c_woman": {
+  "id": "01a24caf-4360-73d0-b86e-6e797ad8ffae",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Full body creature concept: a medieval townswoman in her thirties, auburn hair under a white linen coif, wearing a long russet wool dress with a cream apron, leather shoes, empty hands. Realistic sculpted look like a painted resin miniature photographed in a studio, muted earthy colours, neutral even lighting, plain light grey seamless background, no base, no pedestal, no ground, whole figure visible head to toe, front view, for a 1990s fantasy role-playing game."
+ },
+ "t_dirt": {
+  "id": "01a24caf-44a5-7427-bd49-5859122241f9",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Top-down photograph of dry cracked brown earth, a dirt path with fine cracks, small pebbles and dust. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_brick": {
+  "id": "01a24caf-6a72-73f6-9837-30f00939c958",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Old red clay brick wall in running bond with pale mortar, weathered, slightly uneven bricks. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_rock": {
+  "id": "01a24caf-645b-70ee-998f-d8fce55ebfc8",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Wall of rough grey fieldstone rubble masonry, irregular rounded stones of many sizes set in dark mortar. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_plaster": {
+  "id": "01a24caf-7888-72f2-8f77-2fca904f40f9",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Old cream lime-plastered wall, slightly stained and uneven, hairline cracks. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_stone": {
+  "id": "01a24caf-6931-7139-a442-15f9d2f2d229",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Wall of large squared pale grey limestone ashlar blocks in regular courses with thin mortar joints, weathered. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_wood": {
+  "id": "01a24caf-7966-7568-90a4-a072d781462a",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Old oak floorboards running vertically, mid brown, visible grain, worn, narrow gaps between planks. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_darkwood": {
+  "id": "01a24caf-88cd-724a-af62-fe7a4bb2e0ca",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Dark stained old timber planks running vertically, almost black-brown, heavy grain, iron nail heads. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_slate": {
+  "id": "01a24caf-a84f-7007-b31a-8c606aa2f092",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Blue-grey slate roof shingles in overlapping rows, weathered, seen straight on. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_bark": {
+  "id": "01a24caf-ad25-700a-ab86-9ab5a40240a4",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Rough brown oak tree bark with deep vertical furrows. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_roof": {
+  "id": "01a24caf-9d95-74bb-b789-bf2f28535daa",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Old red clay roof tiles in overlapping rows, terracotta, weathered with some moss, seen straight on. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_water": {
+  "id": "01a24caf-bc1b-76b8-b689-879de0acf084",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Top-down photograph of deep blue river water with small ripples and light caustic patterns, vivid blue. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_cobble": {
+  "id": "01a24caf-ac9e-7552-ab61-78cf197b850d",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Top-down photograph of worn grey-beige flagstone paving, irregular flat stones fitted closely with dark joints. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_leaves": {
+  "id": "01a24caf-e1e6-716a-9191-80ee6a343dca",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Dense green oak foliage, leaves filling the entire frame, mid and dark greens. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_cave": {
+  "id": "01a24caf-dbdc-7518-ac9e-d46aba30a2c7",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Rough-hewn dark brown-grey mine tunnel rock wall with pick marks and cracks. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_thatch": {
+  "id": "01a24caf-ac80-755d-b97a-6947b21687c6",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Golden straw thatch roof, straws running vertically, seen straight on. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_cavefloor": {
+  "id": "01a24caf-e056-75a0-a2e4-b4e0ee3a2ea6",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Top-down photograph of a packed earth and gravel mine floor, dark brown with small stones. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_marble": {
+  "id": "01a24caf-f0ff-75f8-a5c8-12dea1ba4f19",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Polished pale grey marble slab with soft darker grey veins. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_carpet": {
+  "id": "01a24caf-f130-71ac-bb58-26fcc7828be2",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Deep red woven wool carpet with a subtle darker damask pattern. Seamless tileable texture, real photograph, flat even overcast lighting, no cast shadows, no perspective, shot straight on, fills the whole frame edge to edge, slightly desaturated, digitized photo texture for a 1990s video game."
+ },
+ "t_timber": {
+  "id": "01a24cb0-1528-773f-a200-6b1f9ee2aa77",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Straight-on photograph of one square section of a medieval half-timbered house wall: dark oak beams forming a frame around the edges with one horizontal rail across the middle and a diagonal cross brace in the lower half, cream lime plaster infill, weathered. The beams run exactly along all four edges so the image tiles. Flat even lighting, no shadows, no windows, no perspective, digitized photo texture for a 1990s video game."
+ },
+ "t_window": {
+  "id": "01a24cb0-20a5-7336-870d-4019217210e3",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Straight-on photograph of a small medieval window with diamond leaded glass panes, dark blue-grey glass reflecting sky, in a dark oak frame with a wooden sill, the window fills the entire frame edge to edge, flat even lighting, no perspective, digitized photo texture for a 1990s video game."
+ },
+ "t_door": {
+  "id": "01a24cb0-209d-7133-b26a-70a9503d9262",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Straight-on photograph of a medieval arched double door of heavy oak planks with black iron strap hinges and ring handles, set in a stone arch surround, the door fills the entire frame edge to edge, flat even lighting, no perspective, digitized photo texture for a 1990s video game."
+ },
+ "t_sky": {
+  "id": "01a24cb0-2431-73d9-a895-b24fd31f21e1",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Photograph of a deep saturated blue summer sky filled with large chunky cream-white cumulus clouds with soft grey-violet undersides, clouds spread evenly across the whole frame, slightly paler blue toward the bottom edge, no sun, no land, no horizon, no trees. Sky backdrop for a 1990s fantasy video game."
+ },
+ "s_oak": {
+  "id": "01a24cb0-2478-772a-87c8-2902c97231d7",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single full round broadleaf oak tree in summer with a thick dense deep-green crown and a short stout brown trunk, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "t_glass": {
+  "id": "01a24cb0-24e9-720c-9982-f8dd3b41d7d3",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Straight-on photograph of a medieval stained glass window panel with a geometric pattern of red, blue, gold and green glass pieces in black lead came and a rising sun motif in the centre, glowing as if backlit, fills the entire frame edge to edge, no perspective."
+ },
+ "s_blossom": {
+  "id": "01a24cb0-53f9-77a7-ab23-47f16bced5dd",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single cherry tree in full pink blossom with a round crown and a dark slender trunk, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "s_bush": {
+  "id": "01a24cb0-57b5-700b-bb13-adfad3c1f8bc",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single low round green shrub bush, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "s_oak2": {
+  "id": "01a24cb0-4840-7575-a496-aa72da897e84",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single tall elm tree in summer with a rounded bushy mid-green crown and a straight trunk, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "s_pine": {
+  "id": "01a24cb0-53f1-73fd-ab33-5517f78b802f",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single tall dark green spruce fir tree, conical, dense branches down to near the ground, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "s_flower": {
+  "id": "01a24cb0-6834-755f-8f64-44fdbdac6bc2",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single clump of meadow grass with white daisies and yellow buttercups, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "s_tuft": {
+  "id": "01a24cb0-690b-72bb-8e06-afb1dfa6e4dc",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A single clump of tall wild meadow grass blades, seen from the side at eye level, isolated on a plain white background, even daylight, whole object visible, realistic photograph look, sprite for a 1990s fantasy video game."
+ },
+ "i_shortsword": {
+  "id": "01a24cb0-998f-756b-8526-a82df90bfdcc",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A plain medieval steel short sword with a leather-wrapped grip and brass crossguard. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_longsword": {
+  "id": "01a24cb0-9af7-7526-87d9-afb9f3649bfc",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A fine medieval steel longsword with a long fullered blade, wire-wrapped grip and steel pommel. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_sunsteel": {
+  "id": "01a24cb0-9c6b-72d2-ba32-a9f97bf4a130",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "An ornate golden-hued longsword with a faintly glowing blade, a sunburst engraved crossguard and an amber pommel. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_handaxe": {
+  "id": "01a24cb0-a739-744a-b753-764338a87fb5",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A medieval hand axe with a bearded iron head and a short ash haft. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_greataxe": {
+  "id": "01a24cb0-abca-7386-94aa-0bd0679adfd8",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A large two-handed medieval battle axe with a broad crescent blade and a long dark haft. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_ogrecleaver": {
+  "id": "01a24cb0-bda2-734f-85ec-609b8986c97f",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A huge crude heavy cleaver axe with a notched dark iron blade, leather-bound haft and bone charms. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_shortbow": {
+  "id": "01a24cb0-dcfb-7252-b764-0d86a8cf674e",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A short wooden hunting bow with string. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_mace": {
+  "id": "01a24cb0-e1ca-7169-8ab3-460e7c6a1051",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A medieval iron mace with a round studded head and a wooden haft. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_flanged": {
+  "id": "01a24cb0-eaf8-7346-86ef-c8112d07dbdd",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A medieval steel flanged mace with six sharp flanges and a steel haft. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_longbow": {
+  "id": "01a24cb0-df1d-7476-bb6b-750167d64a46",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A tall yew longbow with horn nocks and string. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_staff": {
+  "id": "01a24cb0-ff18-7412-b69d-5fd28af3365d",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A gnarled oak wizard's quarterstaff. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_ashstaff": {
+  "id": "01a24cb1-0228-70c4-9867-de113c0f2920",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A pale ashwood wizard's staff topped with a small blue crystal held in a silver claw. A single object, studio product photograph, three-quarter view lying diagonally from lower left to upper right, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_robe": {
+  "id": "01a24cb1-2410-7487-bdd1-23101093d84d",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A folded grey-brown wool robe with a hood and rope belt. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_jerkin": {
+  "id": "01a24cb1-24a9-7285-9aa2-48aed63b5f21",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A brown leather jerkin vest with laces at the front. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_studded": {
+  "id": "01a24cb1-2e65-7532-9e56-4fad829d21d6",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A dark studded leather armour cuirass with brass rivets. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_hauberk": {
+  "id": "01a24cb1-327a-757c-9527-88fa5b205246",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A steel chainmail hauberk shirt with short sleeves. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_plated": {
+  "id": "01a24cb1-432e-7031-9cd7-c352093f0d80",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A chainmail shirt reinforced with steel breastplate and shoulder plates. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_ringvigor": {
+  "id": "01a24cb1-45b8-70bc-b8b0-7591e11a1e7b",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A gold ring set with a round red ruby. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_talisman": {
+  "id": "01a24cb1-6816-7792-92fb-93d98caceb41",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A talisman necklace of one huge yellowed ogre tooth bound in bronze wire on a leather cord. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_lantern": {
+  "id": "01a24cb1-75c1-756e-80b6-66b34d1d8202",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "An old brass and glass miner's lantern with a warm glowing flame inside. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_potion": {
+  "id": "01a24cb1-71d2-75b4-8f9c-7b83a600823c",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A small round glass flask stoppered with a cork, filled with glowing red liquid. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "i_charmfocus": {
+  "id": "01a24cb1-6772-7124-9893-00c8a85a1ac8",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A silver pendant charm with a blue sapphire on a fine chain. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "p_f3": {
+  "id": "01a24cb1-d1ab-7792-bd88-8e8b4190c95e",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a young man in his twenties with shoulder-length auburn hair, clean shaven, wearing a deep red hooded cloak with the hood up, calm intent expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_f2": {
+  "id": "01a24cb3-ea59-70c8-96bb-967d9c1d80f6",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a young woman in her twenties with long straight blonde hair and a thin gold circlet with a blue stone, wearing a cream linen robe, calm serene expression, soft warm key light from the left, dark brown mottled painted studio backdrop filling the whole image edge to edge, no border, no frame, no margin, not a photo of a print, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "i_gold": {
+  "id": "01a24cb1-d1a1-73e3-b1b6-06c1c794c80a",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A small pile of medieval gold coins. A single object, studio product photograph, front view, isolated on a plain white background, soft even light, sharp detail, inventory item picture for a 1990s fantasy role-playing game."
+ },
+ "p_f4": {
+  "id": "01a24cb1-d1a3-7062-ad0b-1bfc69f8f75b",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a dark-skinned man in his forties with a shaved head and a short grizzled beard, wearing a dark leather jerkin over a green shirt, calm watchful expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_f6": {
+  "id": "01a24cb2-04c1-74aa-9a18-fa0bb6be30ce",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a woman in her thirties with short black hair and olive skin, wearing a forest green hooded cloak with the hood down and a leather strap across the chest, calm keen expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_varga": {
+  "id": "01a24cb2-1507-763e-bc58-77f668bedb25",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a severe woman fencing master in her fifties with iron-grey hair tied back, wearing a quilted red arming doublet with a high collar, appraising expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_orlen": {
+  "id": "01a24cb2-14df-76f8-b2c5-6f8da134ae08",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a burly bald blacksmith in his fifties with a thick brown beard, soot on his cheek, wearing a scorched leather apron over a rolled-sleeve shirt, gruff friendly expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_ilmar": {
+  "id": "01a24cb2-478a-75aa-b6b3-5ad81e3f5b4f",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of an elderly sage with a long white beard and spectacles, wearing a purple robe and a soft purple cap with silver embroidery, thoughtful expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_maren": {
+  "id": "01a24cb2-487f-77ae-8f95-a642e43e0498",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a gentle priestess in her forties wearing a white wimple and white robe with a small gold sun pendant, kind expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_f5": {
+  "id": "01a24cb2-57d2-7212-b3ee-a009d66b5a73",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of an old man in his sixties with a long white beard and bushy eyebrows, wearing a midnight blue robe with a high collar, calm wise expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "p_f1": {
+  "id": "01a24cb3-ea9b-7257-8cae-f0d406a05f26",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a strong woman in her forties with grey-streaked brown hair in a braid, a scar on her cheek, wearing a red wool tunic with a fur collar, calm hard expression, soft warm key light from the left, dark brown mottled painted studio backdrop filling the whole image edge to edge, no border, no frame, no margin, not a photo of a print, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "r_shop": {
+  "id": "01a24cb2-7ac9-7152-8b65-4e349e6f7702",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Inside a medieval armourer's smithy shop: a glowing stone forge with bellows on the left, an anvil, racks of swords, axes and shields along timber walls, suits of mail on stands, a heavy wooden counter on the right behind which stands a burly bald bearded blacksmith in a leather apron facing the viewer, stone floor, heavy ceiling beams. Wide interior view, pre-rendered 1990s computer graphics look blended with photographic detail, rich warm lighting with deep shadows, highly detailed, no text, no user interface, no people other than the one described."
+ },
+ "r_guild": {
+  "id": "01a24cb2-9b7d-7742-977d-03e75460f5a5",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Inside a medieval wizards' guild library: tall shelves crammed with leather-bound books and scrolls, a glowing blue crystal orb on a brass stand, candles, an astrolabe, a star chart on the wall, a purple carpet on a wooden floor; behind a cluttered reading desk stands an elderly white-bearded sage in a purple robe and cap facing the viewer. Wide interior view, pre-rendered 1990s computer graphics look blended with photographic detail, rich warm lighting with deep shadows, highly detailed, no text, no user interface, no people other than the one described."
+ },
+ "r_hall": {
+  "id": "01a24cb2-b1dc-70eb-afeb-9d5ae18fb38b",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Inside a medieval training hall for warriors: a long timber-beamed room with a sanded floor, straw practice dummies, racks of wooden practice swords and spears, round shields and banners on plastered walls, sunlight through high windows; in the middle distance a severe grey-haired woman fencing master in a quilted red doublet stands facing the viewer with a sword point resting on the floor. Wide interior view, pre-rendered 1990s computer graphics look blended with photographic detail, rich warm lighting with deep shadows, highly detailed, no text, no user interface, no people other than the one described."
+ },
+ "r_temple": {
+  "id": "01a24cb2-b59c-70dd-b3c9-9c7c7c1f2534",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Inside a small medieval stone temple of the dawn: a stone altar with a golden sunburst and many lit candles, tall stained glass windows casting coloured light, stone pillars, wooden pews, a red carpet up the aisle; beside the altar stands a gentle priestess in a white robe and wimple facing the viewer. Wide interior view, pre-rendered 1990s computer graphics look blended with photographic detail, rich warm lighting with deep shadows, highly detailed, no text, no user interface, no people other than the one described."
+ },
+ "p_reeve": {
+  "id": "01a24cb2-badd-77de-bc83-5311a3f00751",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a stout middle-aged town official with a grey moustache, wearing a blue wool coat with brass buttons and a soft blue cap with a feather, worried earnest expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "r_title": {
+  "id": "01a24cb2-be19-7541-a545-b3c0e8b7d16e",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A sweeping fantasy landscape painting-like render in the style of a 1990s computer role-playing game box cover: a green river valley under a deep blue sky with towering cream clouds, a small walled medieval town with red roofs and a gatehouse in the middle distance, rounded hills and dark pine woods, a rocky mountain with a mine entrance on the far side, a dirt road winding toward the town, warm late afternoon light, the upper third mostly sky. No text, no people, no logos."
+ },
+ "p_f7": {
+  "id": "01a24cb2-c488-76cb-9bf8-c5e1bff146b0",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "Head and shoulders studio portrait photograph of a broad red-haired man in his thirties with a big braided red beard and a broken nose, wearing a studded leather collar and a brown fur mantle, calm grim expression, soft warm key light from the left, dark brown mottled painted studio backdrop, 1990s costume photography for a fantasy role-playing game, slightly grainy, face centred, looking at the camera."
+ },
+ "r_rest": {
+  "id": "01a24cb2-cee9-72f1-823e-934837f2df77",
+  "type": "/text-to-image",
+  "model": "nano-banana-2",
+  "prompt": "A medieval adventurers' campfire at night at the edge of a pine wood, bedrolls and packs around the fire, a starry deep blue sky with a crescent moon, warm firelight, pre-rendered 1990s computer graphics look with photographic detail, no people, no text."
+ },
+ "p_f0_out": {
+  "id": "01a24cb4-2eec-76ca-9108-bb53c22208b5",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f1_wince": {
+  "id": "01a24cb4-2f08-768c-9d4c-d0e5fba66256",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f2_out": {
+  "id": "01a24cb4-2f5c-7332-9e72-cbf3f1e77e12",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f0_wince": {
+  "id": "01a24cb4-2fa5-727c-b553-2c2ef89c2383",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f2_wince": {
+  "id": "01a24cb4-2f39-711f-bdd4-3d89a1e8bf2d",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f1_out": {
+  "id": "01a24cb4-2fd1-7375-a7be-62460ab1711f",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f3_out": {
+  "id": "01a24cb4-7808-71a8-b2d6-1278dce35d0d",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f3_wince": {
+  "id": "01a24cb4-77bb-779b-9718-c36f30e2c8da",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f4_out": {
+  "id": "01a24cb4-7926-7480-b49b-6206c5ae7de8",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f4_wince": {
+  "id": "01a24cb4-78fe-7527-8b06-9f5a1643797f",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f5_wince": {
+  "id": "01a24cb4-793c-714d-acb8-c93147ae479a",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f5_out": {
+  "id": "01a24cb4-7af0-77e0-a4bf-d2f6af3ae889",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f6_out": {
+  "id": "01a24cb4-c083-7295-9ecb-a9bd2117179f",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ },
+ "p_f6_wince": {
+  "id": "01a24cb4-c02b-7319-afe5-46d599444b30",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f7_wince": {
+  "id": "01a24cb4-c2ab-7597-b56e-8794d0ddaad1",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing, same lighting and same backdrop, but wincing in sudden pain: eyes squeezed nearly shut, teeth gritted, head flinching slightly to one side. Keep identity and everything else identical."
+ },
+ "p_f7_out": {
+  "id": "01a24cb4-c2d2-70ae-8de6-af1023463453",
+  "type": "/image-to-image",
+  "model": "nano-banana-2",
+  "prompt": "The same person, same clothes, same framing and same backdrop, but unconscious: eyes closed, face slack, head drooped to one side, skin pale, a bruise on the cheek, dimmer colder lighting. Keep identity and everything else identical."
+ }
+}

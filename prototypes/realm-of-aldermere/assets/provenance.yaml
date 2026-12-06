@@ -16,3 +16,30 @@
   tool: "esbuild 0.28.2, one plain script for play from a file"
   date: 2026-12-06
   ships: true
+- path: vendor/gltf.js
+  origin: licensed
+  source: {product: "three.js GLTFLoader and SkeletonUtils", version: "0.186.1", url: https://threejs.org}
+  licence: {id: MIT}
+  tool: "esbuild, one plain script that reads the THREE global, for play from a file"
+  date: 2026-12-06
+  ships: true
+- path: assets/art_images.js
+  origin: ai
+  tool: "Meshy text-to-image and image-to-image; cropped, resized, made to tile and packed as WebP data by a Python (Pillow) script"
+  model: "nano-banana-2"
+  source: {vendor: Meshy, product: "Meshy API", url: https://www.meshy.ai}
+  date: 2026-12-06
+  ships: true
+- path: assets/art_models.js
+  origin: ai
+  tool: "Meshy image-to-3D from the concept images, then Meshy rigging and library animations; textures resized to 512, meshes simplified and packed with gltf-transform 4.5.1"
+  model: "meshy-7.5 (latest)"
+  source: {vendor: Meshy, product: "Meshy API", url: https://www.meshy.ai}
+  date: 2026-12-06
+  ships: true
+- path: assets/art_prompts.json
+  origin: ai
+  tool: "the prompt sent to Meshy for each picture, kept so a picture can be made again"
+  model: "nano-banana-2"
+  date: 2026-12-06
+  ships: false

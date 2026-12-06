@@ -55,9 +55,9 @@ window.CONFIG = {
   color_levels: { value: 28, min: 6, max: 64, step: 1 },        // shades per channel after dithering
   dither: { value: 1, min: 0, max: 2, step: 0.05 },
   bloom: { value: 0.75, min: 0, max: 2, step: 0.05 },
-  grain: { value: 0.045, min: 0, max: 0.2, step: 0.005 },
-  vignette: { value: 0.35, min: 0, max: 1, step: 0.05 },
-  saturation: { value: 1.18, min: 0.5, max: 2, step: 0.02 },
-  fov: { value: 68, min: 50, max: 100, step: 1 },               // degrees
+  grain: { value: 0.03, min: 0, max: 0.2, step: 0.005 },
+  vignette: { value: 0.2, min: 0, max: 1, step: 0.05 },
+  saturation: { value: 1.12, min: 0.5, max: 2, step: 0.02 },
+  fov: { value: 64, min: 50, max: 100, step: 1 },               // degrees
   view_distance: { value: 210, min: 80, max: 400, step: 10 },   // m to the fog's end outdoors
 };

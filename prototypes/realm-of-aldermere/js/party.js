@@ -40,6 +40,7 @@ const ITEMS = {
   potion: { name: 'Healing Draught', kind: 'potion', price: 25 },
   lantern: { name: "Edra's Lantern", kind: 'quest', rarity: 2, price: 0 },
 };
+for (const id in ITEMS) ITEMS[id].id = id; // an item knows its own key, for its picture
 for (const id in ITEMS) ITEMS[id].id = id;
 const SHOP_STOCK = ['potion', 'shortsword', 'longsword', 'handaxe', 'greataxe', 'shortbow', 'longbow', 'mace', 'flanged', 'staff', 'ashstaff', 'jerkin', 'studded', 'hauberk', 'plated', 'ringvigor', 'charmfocus'];
 const SPELLS = {

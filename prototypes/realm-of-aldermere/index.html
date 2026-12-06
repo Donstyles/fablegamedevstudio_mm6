@@ -74,12 +74,14 @@ function text(s, x, y, size, c, align = 'center', font = FONT, weight = '') {
 // ---- Input: keys by position (event.code), OS key repeat ignored ------------------------
 const down = new Set(), hit = new Set();
 const pressed = code => hit.has(code); // true for one step after the key goes down
+let READY = false; const PENDING = []; // input and steps that arrive before the art is unpacked wait here
 addEventListener('keydown', e => {
   startAudio();
+  if (!READY) { const c = e.code; PENDING.push(() => { down.add(c); hit.add(c); }); return; } // a key pressed while the art unpacks is kept in order
   if (!e.repeat) { down.add(e.code); hit.add(e.code); }
   if (e.code === 'Space' || e.code === 'Tab' || e.code.startsWith('Arrow')) e.preventDefault();
 });
-addEventListener('keyup', e => down.delete(e.code));
+addEventListener('keyup', e => { const c = e.code; if (!READY) { PENDING.push(() => down.delete(c)); return; } down.delete(c); });
 addEventListener('pointerdown', () => startAudio());
 addEventListener('blur', () => down.clear());
 
@@ -101,9 +103,13 @@ addEventListener('tune', () => setMuted(muted)); // the tweak panel, when added,
 let scene, state;
 const scenes = {};
 </script>
+<script src="vendor/gltf.js"></script>
+<script src="assets/art_images.js"></script>
+<script src="assets/art_models.js"></script>
 <script src="js/art.js"></script>
 <script src="js/world.js"></script>
 <script src="js/actors.js"></script>
+<script src="js/interiors.js"></script>
 <script src="js/party.js"></script>
 <script src="js/ui.js"></script>
 <script>
@@ -136,24 +142,29 @@ function timer() { if (document.visibilityState === 'visible' && clock.now() - l
 window.game = {
   get scene() { return scene; },
   get state() { return state; },
-  press(code) { hit.add(code); },
-  hold(code, on) { on ? down.add(code) : down.delete(code); },
+  press(code) { if (!READY) { PENDING.push(() => hit.add(code)); return; } hit.add(code); },
+  hold(code, on) { if (!READY) { PENDING.push(() => window.game.hold(code, on)); return; } on ? down.add(code) : down.delete(code); },
   get events() { return events; }, // the loop steps; a check empties it
   step(n = 1, draw = true, alpha = 1) {
+    if (!READY) { PENDING.push(() => window.game.step(n, false, alpha)); return; } // the pictures and models are still unpacking: kept, and played once they are in
     for (let i = 0; i < n; i++) step();
     if (draw) { ALPHA = alpha; drawFrame(); }
   },
 };
 
-initWorld();  // world.js: the renderer, the valley, the town and the mine, built once
-initActors(); // actors.js: figure materials, particles, the townsfolk
-fit();
-reset();
-scene = params.get('scene') || 'title';
-if (scene === 'play') beginPlay(); // a check that opens straight into play gets the ready party
-last = clock.now();
-if (params.get('manual') === '1') drawFrame();
-else { requestAnimationFrame(frame); setInterval(timer, 50); }
+
+function boot() {
+  initWorld();  // world.js: the renderer, the valley, the town and the mine, built once
+  initActors(); // actors.js: figure materials, particles, the townsfolk
+  fit();
+  reset();
+  scene = params.get('scene') || 'title';
+  if (scene === 'play') beginPlay(); // a check that opens straight into play gets the ready party
+  last = clock.now(); READY = true; const late = PENDING.splice(0); for (const f of late) f(); if (late.length) drawFrame(); // caught up without drawing each step, then shown once
+  if (params.get('manual') === '1') drawFrame();
+  else { requestAnimationFrame(frame); setInterval(timer, 50); }
+}
+loadArt().then(boot); // art.js: unpack the pictures and models, then build the world from them
 </script>
 </body>
 </html>

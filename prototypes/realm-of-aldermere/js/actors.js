@@ -11,6 +11,16 @@ function boxGeo(w, h, d) { const k = w + '|' + h + '|' + d; return geoCache[k] |
 function mk(parent, w, h, d, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
   const m = new THREE.Mesh(boxGeo(w, h, d), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; parent.add(m); return m;
 }
+// rounded low-poly pieces: tapered limbs, ellipsoids and cones, each cached by its numbers
+function cyl(parent, rTop, rBot, h, mat, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, seg = 7) {
+  const k = 'c' + rTop + '|' + rBot + '|' + h + '|' + seg, m = new THREE.Mesh(geoCache[k] || (geoCache[k] = new THREE.CylinderGeometry(rTop, rBot, h, seg)), mat);
+  m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; parent.add(m); return m;
+}
+function ball(parent, rx, ry, rz, mat, x = 0, y = 0, z = 0, det = 1) {
+  const k = 's' + det, m = new THREE.Mesh(geoCache[k] || (geoCache[k] = new THREE.IcosahedronGeometry(1, det)), mat);
+  m.position.set(x, y, z); m.scale.set(rx, ry, rz); m.castShadow = true; parent.add(m); return m;
+}
+const cone = (parent, r, h, mat, x, y, z, rx = 0, ry = 0, rz = 0, seg = 6) => cyl(parent, 0.001, r, h, mat, x, y, z, rx, ry, rz, seg);
 function pivot(parent, x, y, z) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; }
 
 // ---- Particles ------------------------------------------------------------------------------
@@ -90,7 +100,7 @@ function bloodBurst(x, y, z, dx, dz, amount, bone) {
   for (let i = 0; i < n; i++) {
     const sp = 1.5 + vrng() * 5.5, a = vrng() * 6.283, up = 1 + vrng() * 5;
     if (bone) PS.blood.spawn(x, y, z, dx * sp * 0.6 + Math.cos(a) * 2, up, dz * sp * 0.6 + Math.sin(a) * 2, 1.6, 0.85, 0.82, 0.7, 20);
-    else PS.blood.spawn(x, y, z, dx * sp + Math.cos(a) * 2.2, up, dz * sp + Math.sin(a) * 2.2, 2.4, 0.42 + vrng() * 0.25, 0.01, 0.02, 20);
+    else PS.blood.spawn(x, y, z, dx * sp + Math.cos(a) * 2.2, up, dz * sp + Math.sin(a) * 2.2, 2.4, 0.3 + vrng() * 0.18, 0.0, 0.01, 20);
   }
 }
 function sparkBurst(x, y, z, r, g, b, n, speed, life = 0.6, grav = 9) {
@@ -108,9 +118,10 @@ function addGib(obj, area, vx, vy, vz, bleed) {
   state.gibs.push({ obj, area, vx, vy, vz, ax: (vrng() - 0.5) * 14, az: (vrng() - 0.5) * 14, rest: false, bleed: bleed ? 1.4 : 0, dry: !bleed });
   while (state.gibs.length > tune.gib_limit) { const old = state.gibs.shift(); old.obj.parent && old.obj.parent.remove(old.obj); }
 }
+const CHUNK_GEO = new THREE.IcosahedronGeometry(0.18, 0); // a ragged lump
 function goreChunks(area, x, y, z, n, bone) {
   for (let i = 0; i < n; i++) {
-    const s = 0.08 + vrng() * 0.16, m = new THREE.Mesh(boxGeo(0.3, 0.3, 0.3), bone ? MM.bone : MM.gore); m.scale.set(s / 0.3 * (1 + vrng()), s / 0.3, s / 0.3); m.castShadow = true;
+    const s = 0.08 + vrng() * 0.16, m = new THREE.Mesh(CHUNK_GEO, bone ? MM.bone : MM.gore); m.scale.set(s / 0.3 * (1 + vrng()), s / 0.3, s / 0.3); m.rotation.set(vrng() * 6, vrng() * 6, 0); m.castShadow = true;
     m.position.set(x, y, z); R.dyn[area].add(m); const a = vrng() * 6.283, sp = 2 + vrng() * 7;
     addGib(m, area, Math.cos(a) * sp, 3 + vrng() * 7, Math.sin(a) * sp, !bone);
   }
@@ -134,75 +145,143 @@ function updateGibs(dt) {
 
 // ---- Figures ------------------------------------------------------------------------------------
 function humanoid(o) { // faces +z; limbs hang from pivots so they can swing and come off
-  const g = new THREE.Group(), body = pivot(g, 0, 0, 0), b = o.bulk || 1, skin = o.skin, cloth = o.cloth || o.skin;
-  const legL = pivot(body, -0.15 * b, 0.85, 0), legR = pivot(body, 0.15 * b, 0.85, 0);
-  mk(legL, 0.2 * b, 0.85, 0.22 * b, o.legs || skin, 0, -0.42, 0); mk(legR, 0.2 * b, 0.85, 0.22 * b, o.legs || skin, 0, -0.42, 0);
-  mk(legL, 0.22 * b, 0.12, 0.34 * b, o.boot || cloth, 0, -0.8, 0.06); mk(legR, 0.22 * b, 0.12, 0.34 * b, o.boot || cloth, 0, -0.8, 0.06);
-  const torso = pivot(body, 0, 0.85, 0); mk(torso, 0.56 * b, 0.66, 0.32 * b, cloth, 0, 0.33, 0);
-  const armL = pivot(torso, -0.37 * b, 0.6, 0), armR = pivot(torso, 0.37 * b, 0.6, 0);
-  mk(armL, 0.16 * b, 0.7, 0.16 * b, skin, 0, -0.33, 0); mk(armR, 0.16 * b, 0.7, 0.16 * b, skin, 0, -0.33, 0);
-  const head = pivot(torso, 0, 0.68, 0); mk(head, 0.34, 0.34, 0.34, skin, 0, 0.18, 0);
+  const g = new THREE.Group(), body = pivot(g, 0, 0, 0), b = o.bulk || 1, skin = o.skin, cloth = o.cloth || o.skin, legs = o.legs || skin, boot = o.boot || cloth;
+  const leg = sx => { const p = pivot(body, sx * 0.15 * b, 0.85, 0); cyl(p, 0.125 * b, 0.1 * b, 0.44, legs, 0, -0.2, 0); ball(p, 0.1 * b, 0.1 * b, 0.11 * b, legs, 0, -0.42, 0.01); cyl(p, 0.095 * b, 0.07 * b, 0.4, legs, 0, -0.62, 0); mk(p, 0.17 * b, 0.1, 0.32 * b, boot, 0, -0.8, 0.07); ball(p, 0.09 * b, 0.07, 0.1 * b, boot, 0, -0.78, 0.2); return p; };
+  const legL = leg(-1), legR = leg(1);
+  const torso = pivot(body, 0, 0.85, 0);
+  const chest = cyl(torso, 0.3 * b, 0.21 * b, 0.5, cloth, 0, 0.4, 0, 0, 0, 0, 8); chest.scale.z = 0.62;
+  const belly = ball(torso, 0.24 * b, 0.2, 0.17 * b, o.belt || cloth, 0, 0.1, 0); ball(torso, 0.23 * b, 0.13, 0.15 * b, legs, 0, -0.02, 0);
+  const arm = sx => { const p = pivot(torso, sx * 0.37 * b, 0.6, 0); ball(p, 0.11 * b, 0.11 * b, 0.11 * b, o.sleeve || cloth, 0, 0, 0); cyl(p, 0.085 * b, 0.07 * b, 0.34, o.sleeve || skin, 0, -0.18, 0); cyl(p, 0.07 * b, 0.055 * b, 0.32, skin, 0, -0.5, 0.02); ball(p, 0.07 * b, 0.08 * b, 0.06 * b, skin, 0, -0.69, 0.03); return p; };
+  const armL = arm(-1), armR = arm(1);
+  const head = pivot(torso, 0, 0.68, 0); cyl(head, 0.07 * b, 0.08 * b, 0.1, skin, 0, 0, 0); ball(head, 0.16, 0.19, 0.17, skin, 0, 0.2, 0.01); ball(head, 0.1, 0.07, 0.07, skin, 0, 0.08, 0.1); // skull and jaw
   g.scale.setScalar(o.s || 1);
-  return { g, body, torso, parts: { head, armL, armR, legL, legR }, type: 'biped' };
+  return { g, body, torso, chest, belly, parts: { head, armL, armR, legL, legR }, type: 'biped' };
 }
 const eyeMat = c => new THREE.MeshBasicMaterial({ color: c });
+function face(h, eye, y = 0.23, w = 0.07, zf = 0.15) { for (const s of [-1, 1]) ball(h, 0.03, 0.022, 0.015, eye, s * w, y, zf, 0); }
 function goblinBase(skin, cloth, s) {
-  const f = humanoid({ skin, cloth, legs: skin, s, bulk: 1.05 }), h = f.parts.head;
-  mk(h, 0.34, 0.1, 0.05, skin, -0.3, 0.26, 0, 0, 0, 0.5); mk(h, 0.34, 0.1, 0.05, skin, 0.3, 0.26, 0, 0, 0, -0.5); // ears
-  mk(h, 0.08, 0.1, 0.2, skin, 0, 0.14, 0.24); mk(h, 0.06, 0.05, 0.02, MM.eye, -0.09, 0.24, 0.18); mk(h, 0.06, 0.05, 0.02, MM.eye, 0.09, 0.24, 0.18);
+  const f = humanoid({ skin, cloth, legs: skin, boot: MM.leather, s, bulk: 1.05 }), h = f.parts.head;
+  h.children[1].scale.set(0.2, 0.18, 0.2); // a broad, flat skull
+  for (const sx of [-1, 1]) cone(h, 0.07, 0.42, skin, sx * 0.32, 0.26, -0.02, 0, 0, sx * -1.25, 4); // long ears
+  cone(h, 0.045, 0.2, skin, 0, 0.16, 0.24, 1.75); face(h, MM.eye, 0.24, 0.09, 0.17); ball(h, 0.13, 0.05, 0.1, skin, 0, 0.3, 0.1); // hooked nose, heavy brow
+  for (const sx of [-1, 1]) cone(h, 0.018, 0.07, MM.bone, sx * 0.05, 0.1, 0.17, Math.PI, 0, 0, 4); // lower teeth
+  cyl(f.torso, 0.25, 0.3, 0.26, MM.leather, 0, -0.06, 0, 0, 0, 0, 7).scale.z = 0.7; // a hide kilt
   f.torso.rotation.x = 0.28; f.lean = 0.28; return f;
 }
+// ---- Model figures: rigged glTF creatures with clips for idle, move, attack, hit and death -------------
+const CLIP_SETS = { wolf: ['idle', 'move', 'attack', 'die'], reeve: ['idle', 'move', 'talk'], man: ['idle', 'move', 'talk'], woman: ['idle', 'move', 'talk'] };
+const CLIP_DEFAULT = ['idle', 'move', 'attack', 'hit', 'die'];
+const BONE_OF = { // the joints a blow can take off, by rig
+  biped: { head: /^Head$/, armL: /^LeftArm$/, armR: /^RightArm$/, legL: /^LeftUpLeg$/, legR: /^RightUpLeg$/ },
+  wolf: { head: /^head$/, armL: /^frontLwr\.?L$/, armR: /^frontLwr\.?R$/, legL: /^rearLwr\.?L$/, legR: /^rearLwr\.?R$/ },
+};
+/** Measures a loaded model once: its standing size, and the moment its attack clip lands. */
+function prepModel(key) {
+  const src = MODELS[key]; if (!src) return null; if (src.prep) return src; src.prep = true;
+  const names = CLIP_SETS[key] || CLIP_DEFAULT, mixer = new THREE.AnimationMixer(src.scene), idle = src.animations[0];
+  if (idle) { mixer.clipAction(idle).play(); mixer.setTime(0.02); }
+  src.scene.updateMatrixWorld(true); const bb = new THREE.Box3();
+  src.scene.traverse(o => { if (o.isSkinnedMesh) { o.computeBoundingBox(); bb.union(o.boundingBox.clone().applyMatrix4(o.matrixWorld)); } else if (o.isMesh) bb.expandByObject(o); });
+  src.size = bb.getSize(new THREE.Vector3()); src.minY = bb.min.y; src.cx = (bb.min.x + bb.max.x) / 2; src.cz = (bb.min.z + bb.max.z) / 2; src.strike = 0;
+  const ai = names.indexOf('attack'), clip = src.animations[ai]; let hand = null; src.scene.traverse(o => { if (o.isBone && /^(RightHand|head)$/.test(o.name)) hand = hand || o; });
+  if (clip && hand) { // the blow lands where the hand moves fastest
+    mixer.stopAllAction(); mixer.clipAction(clip).play(); const v = new THREE.Vector3(), prev = new THREE.Vector3(); let best = 0;
+    for (let i = 0; i <= 80; i++) { const t = clip.duration * i / 80; mixer.setTime(t); src.scene.updateMatrixWorld(true); hand.getWorldPosition(v); if (i) { const sp = v.distanceTo(prev); if (sp > best) { best = sp; src.strike = t; } } prev.copy(v); }
+  }
+  mixer.stopAllAction(); mixer.uncacheRoot(src.scene); src.scene.updateMatrixWorld(true);
+  src.mats = new Map(); src.rig = key === 'wolf' ? 'wolf' : src.animations.length ? 'biped' : null;
+  return src;
+}
+/** A figure made from a packed model, scaled to stand `height` tall, or null when that model is not packed. */
+function modelFig(key, height) {
+  const src = prepModel(key); if (!src) return null;
+  const inner = THREE_SkeletonUtils.clone(src.scene), g = new THREE.Group(), body = new THREE.Group(), k = src.rig ? height / src.size.y : height * 2.4 / Math.max(src.size.x, src.size.z); // a low sprawling thing is sized by its span
+  inner.scale.multiplyScalar(k); inner.position.set(-src.cx * k, -src.minY * k, -src.cz * k); body.add(inner); g.add(body);
+  let mat = null;
+  inner.traverse(o => { if (!o.isMesh) return; o.castShadow = true; o.frustumCulled = false; let m = src.mats.get(o.material.uuid); if (!m) { m = new THREE.MeshLambertMaterial({ map: o.material.map }); src.mats.set(o.material.uuid, m); } o.material = m; mat = m; });
+  const f = { g, body, torso: body, parts: {}, type: 'model', model: true, biped: src.rig === 'biped', mat, strike: src.strike, cur: null, actions: {}, key };
+  if (src.animations.length) {
+    f.mixer = new THREE.AnimationMixer(inner); const names = CLIP_SETS[key] || CLIP_DEFAULT;
+    names.forEach((n, i) => { const c = src.animations[i]; if (!c) return; const a = f.mixer.clipAction(c); if (n === 'attack' || n === 'hit' || n === 'die') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; } f.actions[n] = a; });
+    const map = BONE_OF[src.rig]; inner.traverse(o => { if (o.isBone) for (const n in map) if (map[n].test(o.name) && !f.parts[n]) f.parts[n] = o; });
+    setClip(f, 'idle'); f.mixer.update(Math.abs(g.id * 0.37) % 3);
+  }
+  return f;
+}
+function setClip(f, name, fade = 0.15, at = 0) {
+  if (f.cur === name || !f.actions[name]) return; const a = f.actions[name], old = f.actions[f.cur];
+  a.reset(); a.time = at; a.play(); if (old) a.crossFadeFrom(old, fade, false); f.cur = name;
+}
+/** Moves a model figure: picks the clip its monster's state calls for and steps the mixer. */
+function animateModel(m, dt) {
+  const f = m.fig; f.g.position.set(m.x, m.y, m.z);
+  if (!f.mixer) { // a figure with no skeleton is moved whole: it bobs as it scuttles, rears to strike, rolls over dead
+    const e = m.dead ? m.deadT * m.deadT : 0;
+    f.body.position.y = Math.abs(Math.sin(m.phase * 1.4)) * 0.07 * m.moving - (m.mode === 'crouch' ? 0.12 : 0) + e * m.h * 0.5; f.body.rotation.z = Math.sin(m.phase * 1.4) * 0.06 * m.moving + e * Math.PI;
+    f.body.rotation.x = m.atk >= 0 ? -0.45 * Math.sin(Math.min(1, m.atk * 1.4) * Math.PI) : m.mode === 'leap' ? -0.3 : -m.flinch * 0.25; return;
+  }
+  if (m.dead) setClip(f, 'die', 0.08);
+  else if (m.atk >= 0) setClip(f, 'attack', 0.12, Math.max(0, f.strike - m.k.wind));
+  else if (m.stun > 0 && f.actions.hit) setClip(f, 'hit', 0.06);
+  else if (m.moving > 0.15 || m.mode === 'leap') { setClip(f, 'move'); f.actions.move.timeScale = m.k.stride || 1; }
+  else setClip(f, 'idle', 0.25);
+  f.mixer.update(dt);
+}
+
 const BUILD = {
-  goblin() { const f = goblinBase(MM.goblin, MM.leather, 0.78); mk(f.parts.armR, 0.13, 0.8, 0.13, MM.wood, 0, -0.72, 0.3, 1.3); mk(f.parts.armR, 0.2, 0.26, 0.2, MM.wood, 0, -0.62, 0.66, 1.3); return f; },
+  goblin() { const f = goblinBase(MM.goblin, MM.leather, 0.78), a = f.parts.armR; cyl(a, 0.11, 0.04, 0.8, MM.wood, 0, -0.72, 0.36, 1.3); for (let i = 0; i < 3; i++) cone(a, 0.03, 0.1, MM.iron, 0.09 * Math.cos(i * 2.1), -0.6 + 0.09 * Math.sin(i * 2.1), 0.66, 0, 0, i * 2.1 - 1.57, 4); cyl(f.torso, 0.03, 0.03, 0.75, MM.leather, 0, 0.42, 0.02, 0, 0, 0.7).scale.z = 5.5; return f; },
   archer() {
     const f = goblinBase(MM.goblindark, MM.clothGreen, 0.76), h = f.parts.head;
-    mk(h, 0.42, 0.3, 0.42, MM.clothGreen, 0, 0.32, -0.04); mk(h, 0.2, 0.3, 0.2, MM.clothGreen, 0, 0.56, -0.12, -0.5); // a peaked hood
-    const a = f.parts.armL; mk(a, 0.05, 1.3, 0.05, MM.wood, 0, -0.66, 0.2); mk(a, 0.05, 0.36, 0.05, MM.wood, 0, 0.04, 0.1, -0.6); mk(a, 0.05, 0.36, 0.05, MM.wood, 0, -1.36, 0.1, 0.6);
-    mk(f.torso, 0.16, 0.6, 0.14, MM.leather, 0.14, 0.4, -0.24, 0, 0, 0.3); mk(f.torso, 0.03, 0.3, 0.03, MM.bone, 0.2, 0.78, -0.24); mk(f.torso, 0.03, 0.3, 0.03, MM.bone, 0.12, 0.8, -0.24);
+    ball(h, 0.22, 0.2, 0.22, MM.clothGreen, 0, 0.27, -0.05); cone(h, 0.16, 0.36, MM.clothGreen, 0, 0.5, -0.12, -0.6); cyl(h, 0.2, 0.26, 0.16, MM.clothGreen, 0, 0.06, -0.03); // a peaked hood and cowl
+    const a = f.parts.armL, bow = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.025, 4, 9, 2.2), MM.wood); bow.position.set(0, -0.68, 0.0); bow.rotation.set(0, Math.PI / 2, -1.1); bow.castShadow = true; a.add(bow); cyl(a, 0.006, 0.006, 1.1, MM.bone, 0, -0.68, 0.28, 0, 0, 0, 3);
+    cyl(f.torso, 0.07, 0.06, 0.5, MM.leather, 0.14, 0.42, -0.22, 0, 0, 0.3); for (const dx of [0.17, 0.21, 0.25]) cyl(f.torso, 0.012, 0.012, 0.26, MM.bone, dx, 0.74, -0.22, 0, 0, 0.3, 3);
     return f;
   },
   chief() {
     const f = goblinBase(MM.goblin, MM.iron, 1.22), h = f.parts.head;
-    mk(h, 0.4, 0.2, 0.4, MM.iron, 0, 0.36, 0); mk(h, 0.08, 0.4, 0.08, MM.bone, -0.24, 0.56, 0, 0, 0, 0.5); mk(h, 0.08, 0.4, 0.08, MM.bone, 0.24, 0.56, 0, 0, 0, -0.5);
-    mk(f.torso, 0.3, 0.2, 0.4, MM.iron, -0.42, 0.66, 0); mk(f.torso, 0.3, 0.2, 0.4, MM.iron, 0.42, 0.66, 0); mk(f.torso, 0.6, 0.3, 0.36, MM.clothRed, 0, -0.06, 0);
-    mk(f.parts.armL, 0.08, 0.8, 0.8, MM.darkwood, -0.14, -0.4, 0.1); mk(f.parts.armL, 0.06, 0.24, 0.24, MM.iron, -0.2, -0.4, 0.1);
-    mk(f.parts.armR, 0.08, 1, 0.1, MM.wood, 0, -0.8, 0.36, 1.3); mk(f.parts.armR, 0.06, 0.5, 0.5, MM.iron, 0, -0.74, 0.9, 1.3);
+    ball(h, 0.22, 0.14, 0.22, MM.iron, 0, 0.33, 0); cyl(h, 0.225, 0.225, 0.05, MM.rust, 0, 0.27, 0); for (const sx of [-1, 1]) cone(h, 0.05, 0.4, MM.bone, sx * 0.2, 0.52, 0, 0, 0, sx * -0.5); // horned helm
+    for (const sx of [-1, 1]) { ball(f.torso, 0.2, 0.13, 0.2, MM.iron, sx * 0.4, 0.66, 0); cone(f.torso, 0.05, 0.16, MM.rust, sx * 0.44, 0.82, 0); } ball(f.torso, 0.3, 0.2, 0.22, MM.clothRed, 0, -0.02, 0);
+    const sh = cyl(f.parts.armL, 0.42, 0.42, 0.06, MM.darkwood, -0.14, -0.42, 0.12, 0, 0, Math.PI / 2, 9); cyl(f.parts.armL, 0.44, 0.44, 0.04, MM.iron, -0.13, -0.42, 0.12, 0, 0, Math.PI / 2, 9); ball(f.parts.armL, 0.07, 0.1, 0.1, MM.iron, -0.19, -0.42, 0.12);
+    const a = f.parts.armR; cyl(a, 0.035, 0.04, 1, MM.wood, 0, -0.8, 0.36, 1.3); mk(a, 0.04, 0.5, 0.34, MM.iron, 0, -0.66, 0.92, 1.3); mk(a, 0.05, 0.2, 0.14, MM.rust, 0, -0.72, 0.72, 1.3);
     return f;
   },
   skeleton() {
-    const f = humanoid({ skin: MM.bone, cloth: MM.bone, s: 1.02, bulk: 0.62 }), h = f.parts.head, t = f.torso;
-    t.children[0].scale.set(0.35, 1, 0.5); for (let i = 0; i < 4; i++) mk(t, 0.5, 0.05, 0.3, MM.bone, 0, 0.2 + i * 0.13, 0);
-    mk(h, 0.09, 0.09, 0.03, MM.void, -0.08, 0.22, 0.17); mk(h, 0.09, 0.09, 0.03, MM.void, 0.08, 0.22, 0.17); mk(h, 0.2, 0.06, 0.03, MM.void, 0, 0.06, 0.17);
-    mk(h, 0.44, 0.08, 0.5, MM.leather, 0, 0.38, 0.04); mk(h, 0.3, 0.12, 0.3, MM.leather, 0, 0.46, 0); // a miner's cap
-    mk(f.parts.armR, 0.07, 1, 0.07, MM.wood, 0, -0.7, 0.4, 1.4); mk(f.parts.armR, 0.07, 0.07, 0.6, MM.rust, 0, -0.6, 0.86, 1.4);
+    const f = humanoid({ skin: MM.bone, cloth: MM.bone, s: 1.02, bulk: 0.55 }), h = f.parts.head, t = f.torso;
+    f.chest.visible = false; f.belly.visible = false; cyl(t, 0.03, 0.035, 0.66, MM.bone, 0, 0.3, -0.05); ball(t, 0.16, 0.08, 0.1, MM.bone, 0, 0, 0); // spine and hips
+    for (let i = 0; i < 4; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(0.17 - i * 0.012, 0.018, 4, 8), MM.bone); r.position.set(0, 0.56 - i * 0.1, 0.02); r.rotation.x = Math.PI / 2; r.scale.y = 0.62; r.castShadow = true; t.add(r); }
+    cyl(t, 0.02, 0.02, 0.56, MM.bone, 0, 0.6, 0, 0, 0, Math.PI / 2, 4);
+    face(h, MM.void, 0.22, 0.065, 0.14); h.children[2].scale.set(0.09, 0.05, 0.07); ball(h, 0.025, 0.035, 0.01, MM.void, 0, 0.15, 0.17, 0); mk(h, 0.14, 0.03, 0.02, MM.void, 0, 0.07, 0.15);
+    cyl(h, 0.24, 0.26, 0.04, MM.leather, 0, 0.33, 0.03); ball(h, 0.17, 0.11, 0.17, MM.leather, 0, 0.35, 0); // a miner's cap
+    const a = f.parts.armR; cyl(a, 0.025, 0.03, 1, MM.wood, 0, -0.7, 0.4, 1.4); for (const sz of [-1, 1]) cone(a, 0.04, 0.34, MM.rust, 0, -0.6 + sz * 0.03, 0.86 + sz * 0.16, 1.4 + sz * 1.57, 0, 0, 4);
     return f;
   },
   ogre() {
     const f = humanoid({ skin: MM.ogre, cloth: MM.ogre, legs: MM.ogre, boot: MM.fur, s: 2.15, bulk: 1.5 }), h = f.parts.head, t = f.torso;
-    mk(t, 0.9, 0.5, 0.6, MM.ogre, 0, 0.14, 0.1); mk(t, 0.9, 0.3, 0.52, MM.fur, 0, -0.08, 0); mk(t, 1.1, 0.24, 0.5, MM.ogre, 0, 0.66, -0.02);
-    mk(h, 0.4, 0.14, 0.12, MM.ogre, 0, 0.06, 0.2); mk(h, 0.05, 0.1, 0.05, MM.bone, -0.1, 0.12, 0.26); mk(h, 0.05, 0.1, 0.05, MM.bone, 0.1, 0.12, 0.26);
-    mk(h, 0.05, 0.04, 0.02, MM.eye, -0.09, 0.26, 0.18); mk(h, 0.05, 0.04, 0.02, MM.eye, 0.09, 0.26, 0.18);
-    mk(f.parts.armR, 0.16, 1.5, 0.16, MM.darkwood, 0, -1, 0.5, 1.2); mk(f.parts.armR, 0.34, 0.6, 0.34, MM.darkwood, 0, -0.74, 1.14, 1.2);
+    ball(t, 0.5, 0.42, 0.44, MM.ogre, 0, 0.2, 0.1); ball(t, 0.56, 0.24, 0.36, MM.ogre, 0, 0.62, -0.03); cyl(t, 0.42, 0.52, 0.4, MM.fur, 0, -0.08, 0.02, 0, 0, 0, 8); // gut, shoulders, a fur kilt
+    cyl(t, 0.04, 0.04, 1.1, MM.leather, 0, 0.42, 0.06, 0, 0, 0.8).scale.z = 9;
+    h.children[1].scale.set(0.17, 0.17, 0.18); ball(h, 0.16, 0.09, 0.13, MM.ogre, 0, 0.07, 0.1); ball(h, 0.15, 0.05, 0.1, MM.ogre, 0, 0.27, 0.1);
+    for (const sx of [-1, 1]) { cone(h, 0.03, 0.14, MM.bone, sx * 0.09, 0.14, 0.2); ball(h, 0.05, 0.07, 0.03, MM.ogre, sx * 0.17, 0.2, 0); } face(h, MM.eye, 0.22, 0.07, 0.17);
+    const a = f.parts.armR; cyl(a, 0.2, 0.07, 1.7, MM.darkwood, 0, -0.98, 0.62, 1.2, 0, 0, 6); for (let i = 0; i < 4; i++) cone(a, 0.05, 0.16, MM.iron, 0.19 * Math.cos(i * 1.57), -0.78 + 0.1 * Math.sin(i * 1.57), 1.2, 0, 0, i * 1.57 - 1.57, 4);
     f.torso.rotation.x = 0.16; f.lean = 0.16; return f;
   },
   wolf() {
     const g = new THREE.Group(), body = pivot(g, 0, 0.85, 0), fur = MM.fur;
-    mk(body, 0.5, 0.52, 1.3, fur, 0, 0, 0); mk(body, 0.56, 0.6, 0.5, fur, 0, 0.06, 0.42);
-    const head = pivot(body, 0, 0.16, 0.7); mk(head, 0.36, 0.34, 0.4, fur, 0, 0.04, 0.18); mk(head, 0.2, 0.18, 0.34, fur, 0, -0.04, 0.5);
-    mk(head, 0.1, 0.2, 0.06, fur, -0.13, 0.28, 0.08); mk(head, 0.1, 0.2, 0.06, fur, 0.13, 0.28, 0.08); mk(head, 0.05, 0.04, 0.02, MM.eye, -0.1, 0.1, 0.39); mk(head, 0.05, 0.04, 0.02, MM.eye, 0.1, 0.1, 0.39);
-    const tail = pivot(body, 0, 0.1, -0.65); mk(tail, 0.14, 0.14, 0.6, fur, 0, -0.1, -0.28, 0.5);
-    const leg = (x, z) => { const p = pivot(body, x, -0.2, z); mk(p, 0.16, 0.7, 0.18, fur, 0, -0.33, 0); return p; };
+    ball(body, 0.27, 0.3, 0.42, fur, 0, 0.04, 0.34); ball(body, 0.22, 0.24, 0.42, fur, 0, 0, -0.3); cyl(body, 0.2, 0.24, 0.5, fur, 0, 0.02, 0.02, Math.PI / 2); ball(body, 0.2, 0.16, 0.3, fur, 0, 0.26, 0.3); // chest, haunch, ruff
+    const head = pivot(body, 0, 0.18, 0.72); ball(head, 0.17, 0.16, 0.2, fur, 0, 0.04, 0.12); cyl(head, 0.05, 0.1, 0.3, fur, 0, -0.02, 0.4, Math.PI / 2); ball(head, 0.04, 0.03, 0.03, MM.void, 0, 0.0, 0.56, 0);
+    for (const sx of [-1, 1]) { cone(head, 0.06, 0.18, fur, sx * 0.11, 0.24, 0.04, 0, 0, sx * -0.2, 4); ball(head, 0.025, 0.02, 0.015, MM.eye, sx * 0.09, 0.09, 0.28, 0); cone(head, 0.015, 0.07, MM.bone, sx * 0.05, -0.1, 0.46, Math.PI, 0, 0, 4); }
+    const tail = pivot(body, 0, 0.1, -0.68); cyl(tail, 0.03, 0.08, 0.6, fur, 0, -0.14, -0.24, 1.0);
+    const leg = (x, z) => { const p = pivot(body, x, -0.16, z); cyl(p, 0.09, 0.055, 0.4, fur, 0, -0.18, 0); cyl(p, 0.05, 0.04, 0.36, fur, 0, -0.5, 0.02); ball(p, 0.06, 0.04, 0.08, fur, 0, -0.67, 0.04); return p; };
     return { g, body, torso: body, parts: { head, legL: leg(-0.2, 0.48), legR: leg(0.2, 0.48), armL: leg(-0.2, -0.5), armR: leg(0.2, -0.5), tail }, type: 'beast' };
   },
   spider() {
     const g = new THREE.Group(), body = pivot(g, 0, 0.55, 0), c = MM.chitin;
-    mk(body, 0.7, 0.44, 0.7, c, 0, 0, 0.1); mk(body, 1, 0.7, 1.1, c, 0, 0.14, -0.8); mk(body, 0.3, 0.2, 0.3, MM.gore, 0, 0.4, -0.8);
-    const head = pivot(body, 0, 0, 0.45); mk(head, 0.4, 0.3, 0.3, c, 0, 0, 0.1); for (let i = 0; i < 4; i++) mk(head, 0.06, 0.06, 0.03, MM.eyeRed, -0.14 + i * 0.09, 0.06 + (i % 2) * 0.07, 0.26);
-    mk(head, 0.05, 0.22, 0.05, MM.bone, -0.1, -0.2, 0.22); mk(head, 0.05, 0.22, 0.05, MM.bone, 0.1, -0.2, 0.22);
+    ball(body, 0.36, 0.24, 0.38, c, 0, 0, 0.1); ball(body, 0.56, 0.42, 0.64, c, 0, 0.16, -0.8); ball(body, 0.2, 0.1, 0.26, MM.gore, 0, 0.5, -0.8); for (let i = 0; i < 5; i++) cone(body, 0.03, 0.14, c, (i - 2) * 0.16, 0.5 - Math.abs(i - 2) * 0.06, -1.2, -1.2, 0, 0, 4);
+    const head = pivot(body, 0, 0, 0.45); ball(head, 0.2, 0.15, 0.17, c, 0, 0, 0.1); for (let i = 0; i < 6; i++) ball(head, 0.03, 0.03, 0.02, MM.eyeRed, -0.125 + i * 0.05, 0.05 + (i % 2) * 0.06, 0.24, 0);
+    for (const sx of [-1, 1]) cone(head, 0.035, 0.24, MM.bone, sx * 0.09, -0.16, 0.24, Math.PI - 0.3);
     const parts = { head };
     for (let i = 0; i < 8; i++) {
       const side = i < 4 ? -1 : 1, k = i % 4, p = pivot(body, side * 0.3, 0.1, 0.3 - k * 0.22); p.rotation.y = side * (0.6 - k * 0.4);
-      mk(p, 0.8, 0.07, 0.07, c, side * 0.38, 0.22, 0, 0, 0, side * 0.6); mk(p, 0.07, 0.8, 0.07, c, side * 0.76, 0.04, 0);
+      cyl(p, 0.03, 0.045, 0.86, c, side * 0.36, 0.24, 0, 0, 0, side * -0.95, 5); cyl(p, 0.012, 0.03, 0.92, c, side * 0.78, 0.04, 0, 0, 0, side * 0.12, 5); ball(p, 0.045, 0.045, 0.045, c, side * 0.72, 0.5, 0, 0);
       parts['leg' + i] = p;
     }
     return { g, body, torso: body, parts, type: 'spider' };
@@ -213,37 +292,40 @@ const KINDS = {
   archer: { name: 'Goblin Archer', hp: 12, dmg: [3, 6], speed: 3.9, range: 22, keep: 11, cd: 2.5, wind: 0.6, xp: 14, gold: [6, 14], r: 0.55, h: 1.4, weight: 1, ai: 'ranged' },
   wolf: { name: 'Dire Wolf', hp: 20, dmg: [4, 8], speed: 6.6, reach: 2.2, cd: 1.6, wind: 0.3, xp: 20, gold: [0, 0], r: 0.75, h: 1.1, weight: 1.2, ai: 'pounce', leap: 9 },
   spider: { name: 'Cave Spider', hp: 18, dmg: [3, 6], speed: 5, reach: 2.1, cd: 2, wind: 0.35, xp: 18, gold: [2, 8], r: 0.85, h: 0.8, weight: 0.9, ai: 'pounce', leap: 8, hop: 6, poison: true },
-  skeleton: { name: 'Risen Miner', hp: 34, dmg: [6, 10], speed: 2.9, reach: 2.1, cd: 1.9, wind: 0.6, xp: 30, gold: [10, 20], r: 0.5, h: 1.85, weight: 1.4, ai: 'melee', arrowResist: 0.5, bone: true },
+  skeleton: { name: 'Risen Miner', hp: 34, dmg: [6, 10], speed: 2.9, reach: 2.1, cd: 1.9, wind: 0.6, xp: 30, gold: [10, 20], r: 0.5, h: 1.85, weight: 1.4, ai: 'melee', arrowResist: 0.5, bone: true, stride: 1.5 },
   chief: { name: 'Goblin Chief', hp: 80, dmg: [11, 17], speed: 3.4, reach: 2.5, cd: 2.3, wind: 0.9, xp: 80, gold: [60, 90], r: 0.8, h: 2.1, weight: 2.6, ai: 'melee', loud: true },
-  ogre: { name: 'Ogre', hp: 300, dmg: [28, 42], speed: 4.4, reach: 3.6, cd: 2.4, wind: 0.8, xp: 400, gold: [150, 250], r: 1.4, h: 3.9, weight: 6, ai: 'melee', loud: true },
+  ogre: { name: 'Ogre', hp: 300, dmg: [28, 42], speed: 4.4, reach: 3.6, cd: 2.4, wind: 0.8, xp: 400, gold: [150, 250], r: 1.4, h: 3.9, weight: 6, ai: 'melee', loud: true, stride: 1.6 },
 };
 
 function initActors() {
   for (const k of ['goblin', 'goblindark', 'ogre', 'fur', 'chitin', 'bone', 'leather', 'iron', 'rust', 'wood', 'darkwood', 'gore', 'skin', 'clothRed', 'clothBlue', 'clothGreen', 'clothTan', 'clothPurple', 'clothBrown', 'clothWhite', 'clothGold'])
     MM[k] = new THREE.MeshLambertMaterial({ map: TEX[k] });
   MM.eye = eyeMat(0xffe040); MM.ice = eyeMat(0xb0e4ff); MM.eyeRed = eyeMat(0xff2020); MM.void = eyeMat(0x0a0808);
-  PS.spark = new PSys(1400, 0.3, TEX.glow, true); PS.glow = new PSys(700, 1.5, TEX.glow, true); PS.blood = new PSys(1600, 0.17, TEX.drop, false);
+  PS.spark = new PSys(1400, 0.3, TEX.glow, true); PS.glow = new PSys(700, 1.5, TEX.glow, true); PS.blood = new PSys(1600, 0.11, TEX.drop, false);
   initDecals();
   // the people of the town
   const folk = (x, z, yaw, o, act, label) => {
-    const f = humanoid(o); f.g.position.set(x, 0, z); f.g.rotation.y = yaw; R.valley.add(f.g); addCircle(x, z, 0.5);
-    if (o.hat) mk(f.parts.head, 0.5, 0.08, 0.5, o.hat, 0, 0.38, 0), mk(f.parts.head, 0.3, 0.16, 0.3, o.hat, 0, 0.46, 0);
-    if (o.hair) mk(f.parts.head, 0.38, 0.2, 0.38, o.hair, 0, 0.3, -0.03);
-    mk(f.parts.head, 0.05, 0.05, 0.02, MM.void, -0.08, 0.22, 0.17); mk(f.parts.head, 0.05, 0.05, 0.02, MM.void, 0.08, 0.22, 0.17);
+    let f = modelFig(o.model, o.tall || 1.75);
+    if (!f) { // no model packed: the built figure stands in
+      f = humanoid(o); const h = f.parts.head; face(h, MM.void, 0.22, 0.06, 0.15); cone(h, 0.025, 0.07, o.skin, 0, 0.17, 0.18, 1.6, 0, 0, 4);
+      if (o.hat) { cyl(h, 0.27, 0.29, 0.03, o.hat, 0, 0.33, 0); ball(h, 0.17, 0.12, 0.17, o.hat, 0, 0.36, 0); }
+      if (o.hair) ball(h, 0.175, 0.15, 0.18, o.hair, 0, 0.27, -0.03);
+      if (o.skirt) cyl(f.torso, 0.24, 0.42, 0.82, o.skirt, 0, -0.38, 0, 0, 0, 0, 8);
+    } else if (o.talk) setClip(f, 'talk');
+    f.g.position.set(x, 0, z); f.g.rotation.y = yaw; R.valley.add(f.g); addCircle(x, z, 0.5);
     NPCS.push(f); SPOTS.push({ area: 'valley', x, z, r: 3, label, act });
     return f;
   };
-  const reeve = folk(2.6, 44, Math.PI, { skin: MM.skin, cloth: MM.clothBlue, legs: MM.clothBrown, boot: MM.leather, hat: MM.clothBlue }, 'reeve', 'Speak with Reeve Halvard');
-  mk(reeve.torso, 0.4, 0.06, 0.34, MM.clothGold, 0, 0.56, 0.02); mk(reeve.torso, 0.6, 0.5, 0.06, MM.clothBlue, 0, 0.2, -0.2);
-  folk(-9.5, 61.5, 1.4, { skin: MM.skin, cloth: MM.clothTan, legs: MM.clothBrown, boot: MM.leather, hair: MM.clothBrown }, 'folk:0', 'Speak with the well-keeper');
-  folk(9, 60, Math.PI, { skin: MM.skin, cloth: MM.clothRed, legs: MM.clothTan, boot: MM.leather, hair: MM.clothGold }, 'folk:1', 'Speak with the stallholder');
-  folk(-14, 76.5, -0.6, { skin: MM.skin, cloth: MM.clothWhite, legs: MM.clothWhite, boot: MM.leather, hair: MM.clothWhite }, 'folk:2', 'Speak with the acolyte');
-  folk(4, 31.8, 0, { skin: MM.skin, cloth: MM.iron, legs: MM.leather, boot: MM.leather, hat: MM.iron }, 'folk:3', 'Speak with the gate guard');
+  folk(2.6, 44, Math.PI, { model: 'reeve', tall: 1.72, skin: MM.skin, cloth: MM.clothBlue, sleeve: MM.clothBlue, legs: MM.clothBrown, boot: MM.leather, hat: MM.clothBlue }, 'reeve', 'Speak with Reeve Halvard');
+  folk(-9.5, 61.5, 1.4, { model: 'man', tall: 1.78, skin: MM.skin, cloth: MM.clothTan, sleeve: MM.clothTan, legs: MM.clothBrown, boot: MM.leather, hair: MM.clothBrown }, 'folk:0', 'Speak with the well-keeper');
+  folk(9, 60, Math.PI, { model: 'woman', tall: 1.65, talk: true, skin: MM.skin, cloth: MM.clothRed, sleeve: MM.clothWhite, skirt: MM.clothGreen, legs: MM.clothTan, boot: MM.leather, hair: MM.clothGold }, 'folk:1', 'Speak with the stallholder');
+  folk(-14, 76.5, -0.6, { model: 'woman', tall: 1.6, skin: MM.skin, cloth: MM.clothWhite, sleeve: MM.clothWhite, skirt: MM.clothWhite, legs: MM.clothWhite, boot: MM.leather, hair: MM.clothBrown }, 'folk:2', 'Speak with the acolyte');
+  folk(4, 31.8, 0, { model: 'man', tall: 1.84, talk: true, skin: MM.skin, cloth: MM.iron, sleeve: MM.iron, legs: MM.leather, boot: MM.leather, hat: MM.iron }, 'folk:3', 'Speak with the gate guard');
 }
 const NPCS = [];
 
 function spawnMonster(kind, area, x, z, pack, opts = {}) {
-  const k = KINDS[kind], fig = BUILD[kind](), scale = opts.scale || 1;
+  const k = KINDS[kind], fig = modelFig(kind, k.h) || BUILD[kind](), scale = opts.scale || 1;
   if (scale !== 1) fig.g.scale.multiplyScalar(scale);
   const hp = Math.round(k.hp * tune.monster_hp_scale * (opts.hp || 1) * (kind === 'ogre' ? tune.ogre_power : 1));
   const m = { kind, k, name: opts.name || k.name, area, x, z, y: groundH(area, x, z), yaw: rng() * 6.28, hp, maxHp: hp, pack, fig, r: k.r * scale, h: k.h * scale,
@@ -255,6 +337,14 @@ function wakePack(m) { for (const o of state.monsters) if (o.pack === m.pack && 
 function sever(m, name, dx, dz, force) {
   const part = m.fig.parts[name]; if (!part || part.userData.gone) return false;
   part.userData.gone = true; const wp = new THREE.Vector3(); part.getWorldPosition(wp);
+  if (m.fig.model) { // the joint closes to a stump and the limb flies off as a piece of the same hide
+    const head = name === 'head', len = m.h * (head ? 0.2 : 0.34), geo = head ? new THREE.SphereGeometry(len * 0.62, 7, 5) : new THREE.CylinderGeometry(len * 0.2, len * 0.14, len, 6);
+    const limb = new THREE.Mesh(geo, m.fig.mat); limb.castShadow = true; limb.position.copy(wp); R.dyn[m.area].add(limb);
+    const cap = new THREE.Mesh(boxGeo(0.3, 0.3, 0.3), m.k.bone ? MM.bone : MM.gore); cap.scale.setScalar(len * 0.9); cap.position.y = head ? -len * 0.5 : len * 0.5; limb.add(cap);
+    if (!m.k.bone) m.bleed.push({ part: part.parent, lx: part.position.x, ly: part.position.y, lz: part.position.z, t: 2.5 });
+    part.scale.setScalar(0.0001);
+    addGib(limb, m.area, dx * force + (vrng() - 0.5) * 4, 3 + vrng() * 5, dz * force + (vrng() - 0.5) * 4, !m.k.bone); bloodBurst(wp.x, wp.y, wp.z, dx, dz, 26, m.k.bone); return true;
+  }
   const stump = part.parent; mk(stump, 0.16, 0.1, 0.16, m.k.bone ? MM.bone : MM.gore, part.position.x, part.position.y, part.position.z);
   addGib(part, m.area, dx * force + (vrng() - 0.5) * 4, 3 + vrng() * 5, dz * force + (vrng() - 0.5) * 4, !m.k.bone);
   bloodBurst(wp.x, wp.y, wp.z, dx, dz, 26, m.k.bone);
@@ -273,7 +363,7 @@ function hurtMonster(m, dmg, info) { // info: { dx, dz, kind: 'melee'|'arrow'|'s
   if (m.atk >= 0 && !m.struck && w < 2) { m.atk = -1; m.cool = 0.5; } // a solid blow breaks a small monster's swing
   events.push({ t: 'hit', kind: m.kind, dmg });
   if (m.hp <= 0) { killMonster(m, dmg, info); return; }
-  if (dmg >= m.maxHp * 0.35 && m.fig.type === 'biped' && rng() < tune.sever_chance * 0.5) { // maimed, and fighting on
+  if (dmg >= m.maxHp * 0.35 && (m.fig.type === 'biped' || m.fig.biped) && rng() < tune.sever_chance * 0.5) { // maimed, and fighting on
     const arm = rng() < 0.5 ? 'armL' : 'armR'; if (sever(m, arm, info.dx, info.dz, 5) && arm === 'armR') m.dmgMul *= 0.6; SFX.squelch();
   }
 }
@@ -287,7 +377,7 @@ function killMonster(m, dmg, info) {
     if (!k.bone) for (let i = 0; i < 4; i++) addDecal(m.x + (vrng() - 0.5) * 2.4 * m.r, groundH(m.area, m.x, m.z), m.z + (vrng() - 0.5) * 2.4 * m.r, 0, 1, 0, 0.8 + vrng() * 0.9);
     m.fig.g.parent.remove(m.fig.g); m.gone = true; SFX.squelch(); SFX.heavy();
   } else {
-    if (rng() < tune.sever_chance) { const pick = info.crit && !m.fig.parts.head.userData.gone ? 'head' : names[Math.floor(rng() * names.length)]; sever(m, pick, info.dx, info.dz, 6); if (rng() < 0.4) sever(m, names[Math.floor(rng() * names.length)], info.dx, info.dz, 5); SFX.squelch(); }
+    if (rng() < tune.sever_chance) { const pick = info.crit && m.fig.parts.head && !m.fig.parts.head.userData.gone ? 'head' : names[Math.floor(rng() * names.length)]; sever(m, pick, info.dx, info.dz, 6); if (rng() < 0.4) sever(m, names[Math.floor(rng() * names.length)], info.dx, info.dz, 5); SFX.squelch(); }
     bloodBurst(m.x, cy, m.z, info.dx, info.dz, 40, k.bone);
     m.fallDir = Math.atan2(info.dx, info.dz); SFX.die();
   }
@@ -295,15 +385,18 @@ function killMonster(m, dmg, info) {
 }
 
 function updateMonsters(dt) {
+  for (const n of NPCS) if (n.mixer) n.mixer.update(dt);
   const P = state.pos, area = state.area, list = state.monsters;
   for (const m of list) {
     if (m.gone || m.area !== area) continue;
     const f = m.fig, k = m.k;
     for (const b of m.bleed) if (b.t > 0) { b.t -= dt; if (vrng() < 0.6) { const v = new THREE.Vector3(b.lx, b.ly, b.lz); b.part.localToWorld(v); PS.blood.spawn(v.x, v.y, v.z, (vrng() - 0.5) * 2, 1.5 + vrng() * 2.5, (vrng() - 0.5) * 2, 2, 0.5, 0.01, 0.02, 20); } }
     if (m.dead) { // the body goes down and stays
+      if (f.model) { if (!m.gone && (m.deadT < 1 || (m.dieT = (m.dieT || 0) + dt) < 5)) { if (m.deadT === 0) f.g.rotation.y = m.fallDir + Math.PI; animateModel(m, dt); } }
       if (m.deadT < 1) {
         m.deadT = Math.min(1, m.deadT + dt * 2.4); const e = m.deadT * m.deadT;
-        if (f.type === 'biped') { f.g.rotation.set(0, m.fallDir, 0); f.body.rotation.x = -e * 1.5; f.body.position.y = e * 0.12; }
+        if (f.model) { /* its own clip carries it down */ }
+        else if (f.type === 'biped') { f.g.rotation.set(0, m.fallDir, 0); f.body.rotation.x = -e * 1.5; f.body.position.y = e * 0.12; }
         else { f.body.rotation.z = e * 1.5; f.body.position.y = lerp(f.type === 'spider' ? 0.55 : 0.85, 0.3, e); }
         if (m.deadT >= 1 && !k.bone) addDecal(m.x, groundH(m.area, m.x, m.z), m.z, 0, 1, 0, 0.9 + m.r);
       }
@@ -364,7 +457,8 @@ function updateMonsters(dt) {
     f.g.rotation.y = m.yaw; animate(m, dt);
   }
 }
-function animate(m) {
+function animate(m, dt = STEP) {
+  if (m.fig.model) { animateModel(m, dt); return; }
   const f = m.fig, p = f.parts, s = Math.sin(m.phase), mv = m.moving, fl = m.flinch;
   f.g.position.set(m.x, m.y, m.z);
   if (f.type === 'biped') {
@@ -456,11 +550,11 @@ function drawFigures(time) {
   if (!FIG) {
     FIG = { scene: new THREE.Scene(), cam: new THREE.PerspectiveCamera(30, W / H, 0.1, 100), list: [] };
     FIG.scene.background = new THREE.Color(0x8fb4d8); FIG.scene.add(new THREE.HemisphereLight(0xffffff, 0x556644, 1.6)); const d = new THREE.DirectionalLight(0xfff0d0, 2.2); d.position.set(4, 8, 6); FIG.scene.add(d);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 20), lam('grass')); ground.rotation.x = -Math.PI / 2; TEX.grass.repeat.set(1, 1); ground.geometry.attributes.uv.array.forEach((v, i, a) => a[i] = v * 8); FIG.scene.add(ground);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 20), lam('grass')); ground.rotation.x = -Math.PI / 2; ground.geometry.attributes.uv.array.forEach((v, i, a) => a[i] = v * 8); FIG.scene.add(ground);
     const xs = [-9.4, -7.2, -4.8, -2.4, 0.2, 3, 7]; let i = 0;
-    for (const kind of ['goblin', 'archer', 'wolf', 'spider', 'skeleton', 'chief', 'ogre']) { const f = BUILD[kind](); f.g.position.set(xs[i], 0, 0); f.g.rotation.y = 0.5; FIG.scene.add(f.g); FIG.list.push({ kind, x: xs[i], h: KINDS[kind].h }); i++; }
+    for (const kind of ['goblin', 'archer', 'wolf', 'spider', 'skeleton', 'chief', 'ogre']) { const f = modelFig(kind, KINDS[kind].h) || BUILD[kind](); f.g.position.set(xs[i], 0, 0); f.g.rotation.y = 0.5; FIG.scene.add(f.g); FIG.list.push({ kind, x: xs[i], h: KINDS[kind].h }); i++; }
     FIG.cam.position.set(-0.6, 3.2, 24); FIG.cam.lookAt(-0.6, 1.9, 0);
   }
-  R.renderer.setRenderTarget(null); R.renderer.render(FIG.scene, FIG.cam);
+  setView(0, 0, W, H); present(FIG.scene, FIG.cam, time, {});
   return FIG.list.map(f => { const v = new THREE.Vector3(f.x, 0, 0).project(FIG.cam); return { name: KINDS[f.kind].name, x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * H }; });
 }

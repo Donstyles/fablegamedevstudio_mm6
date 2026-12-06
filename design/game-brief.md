@@ -14,6 +14,11 @@ A game like might and magic 6 but modernized, same charm, same scope, full lengt
 
 Change: add gore and dismemberment
 
+After play: ok, but it looks like shit on the screenshots
+After play: i will provide mm6 reference images now (21 screenshots supplied: town, hills, shop and temple interiors, goods on planks, stats, skills and spell book pages)
+After play: man look at your screenshots its not even close to the quality of mm6
+After play: you can use meshy, but be carefuly, text to 3d is pure shit, you have to use image to 3d.
+
 **Pitch:** Roll four heroes, walk out of town into a sunlit open valley, and fight packs of monsters in weighty real time through one first-person view.
 
 **Genre:** first-person party RPG (free-roaming dungeon crawler + action RPG + open world) *(inferred (strong))*
@@ -27,8 +32,9 @@ Change: add gore and dismemberment
 **Intent:** payoff builds (from Might and Magic VI)
 
 ## Look and references
-- Look: 90s low-poly 3D world and low-poly 3D monsters, textures that read as digitized photographs, run through screen and texture filters (dithered colour depth, soft bloom, slight film grain). Saturated green hills, blue sky, warm stone and red roofs; monsters and spell effects brightest on screen. Modern lighting: a real sun, cast shadows, torch-lit interiors, dense props and detailed buildings. Signature: bright glowing particles that light the walls around them. Blood sprays and pools on the ground and walls; monsters lose limbs and heads to heavy blows and burst apart under strong spells, and the pieces stay where they fall. Every figure drawn, no emoji, no plain circles.
-- References: Might and Magic VI (structure, palette mood, tone, the portrait row), Lunacid (90s low poly under modern light) *(guessed)*.
+- Look: 90s low-poly 3D world and low-poly 3D monsters, textures that are digitized photographs (generated photo textures, photo portraits with hurt and unconscious faces, tree cut-outs, pictured item goods, building interiors shown as rendered rooms with their keeper; monsters and townsfolk are image-to-3D models, rigged and animated), run through screen and texture filters (dithered colour depth, soft bloom, slight film grain). Saturated green hills, blue sky, warm stone and red roofs; monsters and spell effects brightest on screen. Modern lighting: a real sun, cast shadows, torch-lit interiors, dense props and detailed buildings. Signature: bright glowing particles that light the walls around them. Blood sprays and pools on the ground and walls; monsters lose limbs and heads to heavy blows and burst apart under strong spells, and the pieces stay where they fall. Every figure drawn, no emoji, no plain circles.
+- Screen: the 3D view framed top-left in grey marble, a right column with an arched map, quest and chronicle, gold and buttons, and the four oval portraits with health and spell bars along the bottom; shop goods on wooden planks, stats on dark slate, spells on parchment.
+- References: Might and Magic VI (structure, palette mood, tone, the portrait row, screen layout from the supplied screenshots; all art original), Lunacid (90s low poly under modern light) *(guessed)*.
 - View: 3D · Camera: first person, through the party's eyes
 
 ## First minute

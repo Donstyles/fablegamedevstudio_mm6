@@ -73,28 +73,56 @@ function buildTextures() {
     if (speck) { const s = N2(u * 64, v * 64); if (s > 0.78) c = mix3(c, [c[0] * 1.3 + 14, c[1] * 1.25 + 10, c[2] * 1.1], speck); if (s < 0.2) c = mix3(c, [c[0] * 0.6, c[1] * 0.6, c[2] * 0.6], speck); }
     return c;
   };
-  TEX.grass = photoTex(128, mottled([58, 96, 34], [122, 168, 64], 8, 4, 0.8), 10);
-  TEX.dirt = photoTex(128, mottled([112, 86, 56], [170, 140, 98], 8, 4, 0.7), 10);
-  TEX.rock = photoTex(128, (u, v) => {
-    const n = fbm(N2, u * 8, v * 8, 5), crack = Math.abs(fbm(N3, u * 4, v * 4, 3) - 0.5);
-    let c = mix3([84, 80, 76], [176, 168, 154], n); if (crack < 0.02) c = [48, 44, 42]; return c;
-  }, 12);
+  // voronoi cells: returns [edge distance, cell id]; the base of cracked earth, rubble and cobbles
+  const cells = (x, y, n, per) => {
+    const gx = x * n, gy = y * n, cx = Math.floor(gx), cy = Math.floor(gy); let d1 = 9, d2 = 9, id = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const px = ((cx + i) % per + per) % per, py = ((cy + j) % per + per) % per;
+      const fx = cx + i + 0.15 + hash2(px, py) * 0.7, fy = cy + j + 0.15 + hash2(py + 9, px + 3) * 0.7;
+      const d = Math.hypot(gx - fx, gy - fy); if (d < d1) { d2 = d1; d1 = d; id = px * 17 + py; } else if (d < d2) d2 = d;
+    }
+    return [d2 - d1, id];
+  };
+  TEX.grass = photoTex(64, (u, v) => {
+    const n = fbm(N1, u * 8, v * 8, 4), h = N2(u * 64, v * 64);
+    let c = mix3([24, 78, 20], [66, 132, 38], n); if (h < 0.28) c = [16, 56, 16]; if (h > 0.84) c = [96, 158, 52]; return c;
+  }, 9);
+  TEX.dirt = photoTex(64, (u, v) => {
+    const [e, id] = cells(u, v, 9, 9), t = hash2(id, 2), n = fbm(N1, u * 16, v * 16, 3);
+    let c = mix3([98, 70, 46], [154, 120, 82], t * 0.6 + n * 0.4); if (e < 0.1) c = [54, 38, 28]; else if (e < 0.2) c = mix3(c, [70, 50, 34], 0.5); return c;
+  }, 9);
+  TEX.rock = photoTex(64, (u, v) => {
+    const [e, id] = cells(u, v, 7, 7), t = hash2(id, 4), n = fbm(N2, u * 16, v * 16, 3);
+    let c = mix3([74, 74, 78], [150, 148, 146], t * 0.55 + n * 0.45); if (e < 0.12) c = [26, 26, 30]; return c;
+  }, 11);
   TEX.cave = photoTex(128, (u, v) => {
     const n = fbm(N2, u * 8, v * 8, 5), crack = Math.abs(fbm(N3, u * 8, v * 8, 3) - 0.5);
     let c = mix3([58, 50, 44], [128, 112, 96], n); if (crack < 0.025) c = [30, 26, 24]; return c;
   }, 12);
   TEX.cavefloor = photoTex(128, mottled([66, 54, 42], [124, 104, 80], 8, 5, 0.9), 12);
-  TEX.stone = photoTex(128, (u, v, x, y) => {
-    const row = Math.floor(y / 32), off = (row % 2) * 32, col = Math.floor(((x + off) % 128) / 64);
-    if (y % 32 < 2 || (x + off) % 64 < 2) return [70, 64, 58];
-    const t = hash2(row, col), n = fbm(N1, u * 16, v * 16, 4);
-    return mix3([128 + t * 30, 120 + t * 26, 108 + t * 22], [198, 188, 170], n);
+  TEX.stone = photoTex(64, (u, v, x, y) => {
+    const row = Math.floor(y / 16), off = (row % 2) * 16, col = Math.floor(((x + off) % 64) / 32);
+    const ey = y % 16, ex = (x + off) % 32; if (ey < 1 || ex < 1) return [48, 40, 34];
+    const t = hash2(row, col), n = fbm(N1, u * 16, v * 16, 4), lit = ey < 3 ? 1.12 : ey > 13 ? 0.8 : 1;
+    const c = mix3([118 + t * 30, 100 + t * 24, 78 + t * 18], [176, 158, 128], n); return [c[0] * lit, c[1] * lit, c[2] * lit];
   }, 10);
+  TEX.brick = photoTex(64, (u, v, x, y) => {
+    const row = Math.floor(y / 8), off = (row % 2) * 8, col = Math.floor(((x + off) % 64) / 16);
+    if (y % 8 < 1 || (x + off) % 16 < 1) return [70, 50, 40];
+    const t = hash2(row * 5, col); return mix3([124 + t * 30, 64 + t * 16, 50 + t * 12], [158, 96, 74], fbm(N1, u * 16, v * 16, 2));
+  }, 9);
+  // a half-timbered panel: plaster between dark posts with a cross brace below the rail
+  TEX.timber = photoTex(64, (u, v, x, y) => {
+    const n = fbm(N1, u * 6, v * 6, 4), wood = () => { const g = fbm(N2, u * 40, v * 6, 3); return [58 + g * 34, 28 + g * 16, 20 + g * 12]; };
+    if (x < 4 || x >= 60 || y < 4 || (y >= 30 && y < 34) || y >= 60) return wood();
+    if (y >= 34) { const yy = (y - 34) / 26, xx = (x - 4) / 56; if (Math.abs(xx - yy) < 0.07 || Math.abs(xx - (1 - yy)) < 0.07) return wood(); }
+    const stain = smooth(0.55, 0.8, fbm(N3, u * 3, v * 9, 3)); return mix3(mix3([186, 160, 112], [226, 206, 160], n), [140, 112, 76], stain * 0.5);
+  }, 8);
   TEX.plaster = photoTex(128, (u, v) => {
     const n = fbm(N1, u * 4, v * 4, 4), stain = fbm(N3, u * 2, v * 8, 3);
     return mix3(mix3([196, 178, 142], [234, 222, 190], n), [150, 132, 100], smooth(0.62, 0.8, stain) * 0.5);
   }, 8);
-  TEX.wood = photoTex(128, plank([84, 56, 32], [150, 106, 64], 16), 9);
+  TEX.wood = photoTex(128, plank([82, 62, 42], [140, 110, 78], 16), 9);
   TEX.darkwood = photoTex(128, plank([52, 36, 24], [96, 68, 44], 16), 9);
   const tiles = (a, b) => (u, v, x, y) => {
     const row = Math.floor(y / 16), off = (row % 2) * 8, col = Math.floor(((x + off) % 128) / 16);
@@ -107,27 +135,25 @@ function buildTextures() {
   TEX.roof = photoTex(128, tiles([142, 48, 34], [196, 86, 56]), 9);
   TEX.slate = photoTex(128, tiles([46, 66, 104], [84, 112, 156]), 9);
   TEX.thatch = photoTex(128, (u, v) => { const g = fbm(N2, u * 48, v * 4, 3); return mix3([130, 104, 52], [206, 178, 104], g); }, 12);
-  TEX.cobble = photoTex(128, (u, v, x, y) => {
-    const gx = x / 16, gy = y / 16, cx = Math.floor(gx), cy = Math.floor(gy); let d1 = 9, d2 = 9, id = 0;
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
-      const px = ((cx + i) % 8 + 8) % 8, py = ((cy + j) % 8 + 8) % 8;
-      const fx = cx + i + 0.2 + hash2(px, py) * 0.6, fy = cy + j + 0.2 + hash2(py + 9, px) * 0.6;
-      const d = Math.hypot(gx - fx, gy - fy); if (d < d1) { d2 = d1; d1 = d; id = px * 8 + py; } else if (d < d2) d2 = d;
-    }
-    if (d2 - d1 < 0.09) return [62, 56, 48];
-    const t = hash2(id, 5); return mix3([116 + t * 34, 108 + t * 30, 96 + t * 26], [178, 168, 150], fbm(N1, u * 16, v * 16, 3));
-  }, 10);
+  TEX.cobble = photoTex(64, (u, v) => {
+    const [e, id] = cells(u, v, 4, 4), t = hash2(id, 5);
+    if (e < 0.07) return [54, 50, 40]; const c = mix3([104 + t * 30, 104 + t * 28, 84 + t * 22], [150, 148, 122], fbm(N1, u * 16, v * 16, 3)); const k = e < 0.16 ? 0.8 : 1; return [c[0] * k, c[1] * k, c[2] * k];
+  }, 9);
   TEX.leaves = photoTex(64, (u, v) => {
-    const n = fbm(N1, u * 16, v * 16, 3), h = N2(u * 64, v * 64);
-    let c = mix3([40, 86, 30], [112, 160, 54], n); if (h < 0.3) c = [24, 52, 22]; if (h > 0.86) c = [150, 190, 80]; return c;
-  }, 10);
+    const [e, id] = cells(u, v, 9, 9), t = hash2(id, 8), n = fbm(N1, u * 16, v * 16, 3);
+    let c = mix3([18, 66, 22], [58, 128, 40], t * 0.6 + n * 0.4); if (e < 0.14) c = [8, 34, 14]; else if (t > 0.8) c = [88, 156, 54]; return c;
+  }, 9);
+  TEX.blossom = photoTex(64, (u, v) => {
+    const [e, id] = cells(u, v, 9, 9), t = hash2(id, 8); let c = mix3([150, 36, 60], [230, 110, 140], t); if (e < 0.14) c = [70, 20, 34]; else if (t > 0.8) c = [250, 180, 196]; return c;
+  }, 9);
   TEX.pine = photoTex(64, (u, v) => {
     const n = fbm(N1, u * 16, v * 16, 3), h = N2(u * 64, v * 64);
-    let c = mix3([22, 58, 36], [60, 110, 62], n); if (h < 0.35) c = [14, 36, 26]; return c;
+    let c = mix3([14, 50, 30], [44, 96, 52], n); if (h < 0.35) c = [8, 30, 20]; return c;
   }, 10);
   TEX.bark = photoTex(64, (u, v) => mix3([58, 42, 28], [122, 96, 68], fbm(N2, u * 32, v * 4, 3)), 10);
   TEX.water = photoTex(64, (u, v) => {
-    const n = fbm(N1, u * 8, v * 16, 3); let c = mix3([34, 84, 128], [84, 150, 186], n); if (n > 0.66) c = [176, 214, 226]; return c;
+    const [e] = cells(u, v, 5, 5), n = fbm(N1, u * 8, v * 8, 3);
+    let c = mix3([14, 44, 150], [30, 84, 190], n); if (e < 0.1) c = [70, 190, 170]; else if (e < 0.2) c = [36, 120, 190]; return c;
   }, 5);
   TEX.iron = photoTex(64, mottled([70, 72, 78], [150, 152, 160], 8, 4, 0.6), 10);
   TEX.rust = photoTex(64, mottled([84, 54, 36], [150, 110, 80], 8, 4, 0.8), 10);
@@ -147,18 +173,26 @@ function buildTextures() {
   TEX.clothWhite = cloth(232, 226, 210); TEX.clothGold = cloth(226, 180, 60);
 
   // Doors, windows, signs: one face each, never tiled.
-  const door = photoCanvas(64, plank([70, 46, 26], [128, 90, 54], 11), 9), dg = door.getContext('2d');
-  dg.fillStyle = '#2c2c30'; dg.fillRect(0, 10, 64, 6); dg.fillRect(0, 46, 64, 6);
-  dg.fillStyle = '#8a8a92'; for (let i = 0; i < 6; i++) { dg.fillRect(4 + i * 11, 12, 2, 2); dg.fillRect(4 + i * 11, 48, 2, 2); }
-  dg.strokeStyle = '#c0a050'; dg.lineWidth = 2; dg.beginPath(); dg.arc(50, 32, 4, 0, 7); dg.stroke();
+  const door = photoCanvas(64, plank([92, 50, 26], [150, 92, 50], 8), 9), dg = door.getContext('2d');
+  dg.fillStyle = '#3a2a22'; dg.fillRect(0, 0, 64, 64); dg.save(); dg.beginPath(); dg.moveTo(4, 64); dg.lineTo(4, 26); dg.quadraticCurveTo(4, 3, 32, 3); dg.quadraticCurveTo(60, 3, 60, 26); dg.lineTo(60, 64); dg.clip();
+  dg.drawImage(photoCanvas(64, plank([92, 50, 26], [150, 92, 50], 8), 9), 0, 0); dg.restore();
+  dg.strokeStyle = '#1c1410'; dg.lineWidth = 2; dg.beginPath(); dg.moveTo(32, 3); dg.lineTo(32, 64); dg.stroke();
+  dg.fillStyle = '#26262c'; for (const y of [22, 50]) { dg.fillRect(5, y, 20, 3); dg.fillRect(39, y, 20, 3); }
+  dg.fillStyle = '#9a9aa2'; for (const y of [23, 51]) for (const x of [8, 14, 20, 42, 48, 54]) dg.fillRect(x, y, 1, 1);
+  dg.strokeStyle = '#c8a850'; dg.lineWidth = 2; dg.beginPath(); dg.arc(27, 38, 2.5, 0, 7); dg.stroke(); dg.beginPath(); dg.arc(37, 38, 2.5, 0, 7); dg.stroke();
   TEX.door = texFrom(door, false);
-  const win = photoCanvas(64, () => [64, 44, 28], 8), wg = win.getContext('2d');
-  for (let j = 0; j < 3; j++) for (let i = 0; i < 2; i++) {
-    const gr = wg.createLinearGradient(6 + i * 27, 6 + j * 18, 30 + i * 27, 24 + j * 18);
-    gr.addColorStop(0, '#20324c'); gr.addColorStop(0.5, '#5a86a8'); gr.addColorStop(1, '#182438');
-    wg.fillStyle = gr; wg.fillRect(6 + i * 27, 6 + j * 18, 25, 16);
+  const win = photoCanvas(64, () => [60, 36, 24], 8), wg = win.getContext('2d');
+  wg.fillStyle = '#d8d2c0'; wg.fillRect(5, 5, 54, 54);
+  for (let j = 0; j < 4; j++) for (let i = 0; i < 3; i++) {
+    const gr = wg.createLinearGradient(8 + i * 17, 8 + j * 13, 22 + i * 17, 20 + j * 13);
+    gr.addColorStop(0, '#16263e'); gr.addColorStop(0.5, '#4a769c'); gr.addColorStop(1, '#101a2c');
+    wg.fillStyle = gr; wg.fillRect(8 + i * 17, 8 + j * 13, 14, 10);
   }
   TEX.window = texFrom(win, false);
+  const glass = document.createElement('canvas'); glass.width = 32; glass.height = 64; const sg = glass.getContext('2d'); // a temple's coloured window
+  sg.fillStyle = '#1a1612'; sg.fillRect(0, 0, 32, 64); const gc = ['#c03828', '#2858c0', '#e0b030', '#2c9050', '#8038a0', '#e8e0c0'];
+  for (let j = 0; j < 9; j++) for (let i = 0; i < 4; i++) { if (j < 2 && Math.hypot(i - 1.5, j - 2.2) > 2.4) continue; sg.fillStyle = gc[Math.floor(hash2(i * 3.1, j * 7.7) * 6)]; sg.beginPath(); sg.moveTo(2 + i * 7 + 3.5, 3 + j * 6.6); sg.lineTo(2 + i * 7 + 6.4, 3 + j * 6.6 + 3); sg.lineTo(2 + i * 7 + 3.5, 3 + j * 6.6 + 6); sg.lineTo(2 + i * 7 + 0.6, 3 + j * 6.6 + 3); sg.fill(); }
+  TEX.glass = texFrom(glass, false);
   const blood = document.createElement('canvas'); blood.width = blood.height = 128; // 2x2 pools
   const bg = blood.getContext('2d');
   for (let q = 0; q < 4; q++) {
@@ -182,13 +216,17 @@ function buildTextures() {
     const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d');
     for (let i = 0; i < 16; i++) {
       const x = 3 + arng() * 26, lean = (arng() - 0.5) * 12, h = 12 + arng() * 18;
-      g.strokeStyle = `rgb(${60 + arng() * 60 | 0},${110 + arng() * 60 | 0},${30 + arng() * 30 | 0})`; g.lineWidth = 1.6;
+      g.strokeStyle = `rgb(${34 + arng() * 40 | 0},${84 + arng() * 50 | 0},${22 + arng() * 22 | 0})`; g.lineWidth = 1.6;
       g.beginPath(); g.moveTo(x, 32); g.quadraticCurveTo(x, 32 - h * 0.6, x + lean, 32 - h); g.stroke();
       if (flower && i % 3 === 0) { g.fillStyle = '#fff'; g.fillRect(x + lean - 2, 30 - h, 4, 4); g.fillStyle = '#e8c040'; g.fillRect(x + lean - 1, 31 - h, 2, 2); }
     }
     const t = texFrom(c, false); return t;
   };
+  TEX.leaves.repeat.set(3, 2); TEX.blossom.repeat.set(3, 2);
   TEX.tuft = tuft(false); TEX.flower = tuft(true);
+  // photographs take the place of the painted textures wherever one was packed
+  for (const [k, im] of Object.entries(IMG.tex)) { if (k === 'sky') continue; const old = TEX[k], t = texFrom(imgCanvas(im)); if (old) t.repeat.copy(old.repeat); TEX[k] = t; }
+  for (const k of ['tuft', 'flower']) if (IMG.sprite[k]) TEX[k] = texFrom(imgCanvas(IMG.sprite[k]), false);
 }
 function signTexture(kind, name) {
   const c = photoCanvas(64, plank([96, 66, 38], [150, 110, 66], 13), 8), g = c.getContext('2d');
@@ -215,69 +253,93 @@ function signTexture(kind, name) {
 // ---- Portraits: small, grainy, posterized, as if scanned from a photograph -----------------
 const SKINS = [[224, 180, 150], [196, 146, 110], [150, 104, 74], [236, 200, 172], [112, 78, 56], [210, 164, 128]];
 const HAIRS = [[52, 36, 24], [150, 96, 40], [28, 26, 30], [196, 170, 110], [120, 40, 28], [168, 168, 172]];
-const CLASS_TINT = { warden: [120, 128, 142], reaver: [128, 60, 44], ranger: [58, 104, 58], templar: [220, 210, 180], pyromancer: [170, 44, 30], stormcaller: [48, 78, 160] };
+// townsfolk reuse the painter with a plain trade colour
+const CLASS_TINT = { keeper: [120, 84, 50], smith: [60, 54, 50], sister: [226, 220, 200], sage: [70, 50, 130], master: [140, 40, 34], warden: [120, 128, 142], reaver: [128, 60, 44], ranger: [58, 104, 58], templar: [220, 210, 180], pyromancer: [170, 44, 30], stormcaller: [48, 78, 160] };
 const portraitCache = new Map();
 function portraitCanvas(face, cls, expr) {
   const key = face + cls + expr; if (portraitCache.has(key)) return portraitCache.get(key);
-  const PW = 48, PH = 56, c = document.createElement('canvas'); c.width = PW; c.height = PH; const g = c.getContext('2d');
+  const PW = 96, PH = 112, c = document.createElement('canvas'); c.width = PW; c.height = PH; const g = c.getContext('2d');
   const r = makeRng(face * 131 + 7), skin = SKINS[face % SKINS.length], hair = HAIRS[(face * 5 + 2) % HAIRS.length], tint = CLASS_TINT[cls];
-  const css = (c3, k = 1) => `rgb(${c3[0] * k | 0},${c3[1] * k | 0},${c3[2] * k | 0})`;
-  const out = expr === 'out', broad = face % 2 === 0;
-  const bgr = g.createLinearGradient(0, 0, PW, PH); bgr.addColorStop(0, '#3a3024'); bgr.addColorStop(1, '#120e0a');
-  g.fillStyle = bgr; g.fillRect(0, 0, PW, PH);
-  g.save(); if (out) { g.translate(PW / 2, PH); g.rotate(0.22); g.translate(-PW / 2, -PH + 4); }
-  const dy = expr === 'wince' ? 2 : 0;
-  g.fillStyle = css(tint, 0.8); g.beginPath(); g.moveTo(2, PH); g.quadraticCurveTo(6, 40, 24, 40); g.quadraticCurveTo(42, 40, 46, PH); g.fill(); // shoulders
-  g.fillStyle = css(tint, 1.1); g.fillRect(19, 40, 10, 4);
-  g.fillStyle = css(skin, 0.8); g.fillRect(19, 33 + dy, 10, 9); // neck
-  const hw = broad ? 13 : 11.5;
-  if (face % 3 !== 1) { g.fillStyle = css(hair); g.beginPath(); g.ellipse(24, 20 + dy, hw + 2.5, 16, 0, 0, 7); g.fill(); if (face % 3 === 2) g.fillRect(9, 20 + dy, 30, 22); } // hair behind
-  g.fillStyle = css(skin); g.beginPath(); g.ellipse(24, 23 + dy, hw, 15, 0, 0, 7); g.fill(); // head
-  g.fillStyle = css(skin, 0.86); g.beginPath(); g.ellipse(24 + hw * 0.45, 25 + dy, hw * 0.5, 12, 0, 0, 7); g.fill(); // shade on one side
-  g.fillStyle = css(skin, 0.9); g.fillRect(23, 22 + dy, 3, 7); // nose
-  if (face % 3 !== 1) { g.fillStyle = css(hair); g.beginPath(); g.ellipse(24, 11 + dy, hw + 1, 6, 0, Math.PI, 0); g.fill(); g.fillRect(11, 10 + dy, 26, 4); }
-  if (!broad && face % 4 === 1) { g.fillStyle = css(hair); g.fillRect(14, 30 + dy, 20, 9); g.fillStyle = css(skin, 0.7); g.fillRect(20, 31 + dy, 8, 2); } // beard
+  const css = (c3, k = 1, a = 1) => `rgba(${clamp(c3[0] * k, 0, 255) | 0},${clamp(c3[1] * k, 0, 255) | 0},${clamp(c3[2] * k, 0, 255) | 0},${a})`;
+  const out = expr === 'out', style = face % 4, heavy = face % 2 === 0, cx = 48, dy = expr === 'wince' ? 3 : 0;
+  const bg = g.createRadialGradient(40, 40, 6, 48, 56, 80); bg.addColorStop(0, '#5a5040'); bg.addColorStop(1, '#14100c'); g.fillStyle = bg; g.fillRect(0, 0, PW, PH);
+  g.save(); if (out) { g.translate(cx, PH); g.rotate(0.2); g.translate(-cx, -PH + 8); }
+  const ell = (x, y, rx, ry, fill) => { g.fillStyle = fill; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+  // shoulders and collar
+  const sh = g.createLinearGradient(0, 80, 96, 112); sh.addColorStop(0, css(tint, 1.15)); sh.addColorStop(1, css(tint, 0.5));
+  g.fillStyle = sh; g.beginPath(); g.moveTo(0, PH); g.quadraticCurveTo(8, 82, 34, 80); g.lineTo(62, 80); g.quadraticCurveTo(88, 82, 96, PH); g.fill();
+  g.fillStyle = css(tint, 0.42); g.beginPath(); g.moveTo(34, 80); g.lineTo(48, 98); g.lineTo(62, 80); g.lineTo(58, 78); g.lineTo(48, 90); g.lineTo(38, 78); g.fill();
+  // hair behind the head
+  const hw = heavy ? 25 : 22, hy = 46 + dy;
+  if (style !== 2) { ell(cx, hy - 6, hw + 6, 31, css(hair, 0.75)); if (style === 1 || style === 3) { g.fillStyle = css(hair, 0.7); g.fillRect(cx - hw - 6, hy - 6, hw * 2 + 12, style === 1 ? 44 : 30); } }
+  // neck
+  const ng = g.createLinearGradient(36, 0, 62, 0); ng.addColorStop(0, css(skin, 0.86)); ng.addColorStop(1, css(skin, 0.5)); g.fillStyle = ng; g.fillRect(37, 66 + dy, 22, 20);
+  g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.ellipse(cx, 72 + dy, 14, 5, 0, 0, Math.PI); g.fill();
+  // ears
+  ell(cx - hw, hy + 1, 4, 7, css(skin, 0.8)); ell(cx + hw, hy + 1, 4, 7, css(skin, 0.6));
+  // the head: lit from the upper left, with a soft jaw
+  const hg = g.createRadialGradient(38, hy - 12, 4, cx, hy, 40); hg.addColorStop(0, css(skin, 1.14)); hg.addColorStop(0.55, css(skin, 0.98)); hg.addColorStop(1, css(skin, 0.56));
+  g.fillStyle = hg; g.beginPath(); g.moveTo(cx - hw, hy - 8); g.quadraticCurveTo(cx - hw, hy - 34, cx, hy - 34); g.quadraticCurveTo(cx + hw, hy - 34, cx + hw, hy - 8);
+  g.quadraticCurveTo(cx + hw, hy + 14, cx + (heavy ? 15 : 11), hy + 25); g.quadraticCurveTo(cx, hy + 33, cx - (heavy ? 15 : 11), hy + 25); g.quadraticCurveTo(cx - hw, hy + 14, cx - hw, hy - 8); g.fill();
+  ell(cx - 13, hy + 9, 6, 5, 'rgba(200,90,70,0.16)'); ell(cx + 13, hy + 9, 6, 5, 'rgba(120,40,30,0.18)');
+  g.fillStyle = 'rgba(0,0,0,0.16)'; g.beginPath(); g.moveTo(cx + hw, hy - 8); g.quadraticCurveTo(cx + hw, hy + 14, cx + 11, hy + 25); g.quadraticCurveTo(cx + 10, hy, cx + 13, hy - 22); g.fill();
+  // hair on top, and beards
+  if (style !== 2) { g.fillStyle = css(hair); g.beginPath(); g.moveTo(cx - hw - 2, hy - 6); g.quadraticCurveTo(cx - hw - 3, hy - 40, cx, hy - 39); g.quadraticCurveTo(cx + hw + 3, hy - 40, cx + hw + 2, hy - 6); g.quadraticCurveTo(cx + hw - 3, hy - 24, cx + 6, hy - 25); g.quadraticCurveTo(cx - 8, hy - 20, cx - hw + 2, hy - 22); g.fill();
+    g.strokeStyle = css(hair, 1.5, 0.5); g.lineWidth = 1; for (let i = 0; i < 9; i++) { const x = cx - hw + 4 + i * (hw * 2 - 8) / 8; g.beginPath(); g.moveTo(x, hy - 36 + Math.abs(i - 4) * 1.6); g.quadraticCurveTo(x - 3, hy - 30, x - 2 + (i - 4), hy - 24); g.stroke(); } }
+  if (style === 2 || style === 0 && heavy) { g.fillStyle = css(hair, 0.9); g.beginPath(); g.moveTo(cx - hw + 3, hy + 8); g.quadraticCurveTo(cx - 14, hy + 34, cx, hy + 36); g.quadraticCurveTo(cx + 14, hy + 34, cx + hw - 3, hy + 8); g.quadraticCurveTo(cx + 10, hy + 15, cx, hy + 13); g.quadraticCurveTo(cx - 10, hy + 15, cx - hw + 3, hy + 8); g.fill(); }
   // headgear by class
-  if (cls === 'warden') { g.fillStyle = '#8e96a4'; g.beginPath(); g.ellipse(24, 14 + dy, hw + 2, 10, 0, Math.PI, 0); g.fill(); g.fillRect(9, 13 + dy, 30, 3); g.fillStyle = '#5c6470'; g.fillRect(23, 6 + dy, 2, 18); }
-  if (cls === 'reaver') { g.fillStyle = '#7a1c14'; g.fillRect(12, 24 + dy, 24, 2); g.fillRect(15, 28 + dy, 4, 2); g.fillRect(29, 28 + dy, 4, 2); }
+  if (cls === 'warden') { const mg = g.createLinearGradient(20, 0, 76, 0); mg.addColorStop(0, '#c8d0dc'); mg.addColorStop(0.4, '#8e96a4'); mg.addColorStop(1, '#3c444e'); g.fillStyle = mg; g.beginPath(); g.moveTo(cx - hw - 4, hy - 12); g.quadraticCurveTo(cx - hw - 4, hy - 44, cx, hy - 44); g.quadraticCurveTo(cx + hw + 4, hy - 44, cx + hw + 4, hy - 12); g.lineTo(cx + hw + 4, hy - 8); g.lineTo(cx - hw - 4, hy - 8); g.fill(); g.fillStyle = '#4c545e'; g.fillRect(cx - 2, hy - 44, 4, 46); g.fillStyle = '#e0e6ee'; g.fillRect(cx - hw - 4, hy - 12, hw * 2 + 8, 2); }
+  if (cls === 'reaver') { g.fillStyle = 'rgba(130,20,14,0.85)'; g.fillRect(cx - 20, hy + 2, 12, 3); g.fillRect(cx + 8, hy + 2, 12, 3); g.fillRect(cx - 16, hy + 8, 7, 3); g.fillRect(cx + 9, hy + 8, 7, 3); g.fillStyle = css(tint, 0.9); g.fillRect(cx - hw - 2, hy - 24, hw * 2 + 4, 6); }
   if (cls === 'ranger' || cls === 'pyromancer' || cls === 'stormcaller') {
-    g.fillStyle = css(tint, 0.9); g.beginPath(); g.moveTo(6, 44); g.quadraticCurveTo(4, 2, 24, 2); g.quadraticCurveTo(44, 2, 42, 44); g.lineTo(37, 42); g.quadraticCurveTo(40, 9, 24, 9); g.quadraticCurveTo(8, 9, 11, 42); g.fill();
+    const og = g.createLinearGradient(8, 0, 88, 0); og.addColorStop(0, css(tint, 1.2)); og.addColorStop(1, css(tint, 0.5)); g.fillStyle = og;
+    g.beginPath(); g.moveTo(10, 90); g.quadraticCurveTo(4, 2, cx, 3); g.quadraticCurveTo(92, 2, 86, 90); g.lineTo(74, 84); g.quadraticCurveTo(80, 18, cx, 17); g.quadraticCurveTo(16, 18, 22, 84); g.fill();
+    g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.moveTo(cx, 17); g.quadraticCurveTo(80, 18, 74, 60); g.quadraticCurveTo(70, 26, cx, 24); g.quadraticCurveTo(26, 26, 22, 60); g.quadraticCurveTo(16, 18, cx, 17); g.fill();
   }
-  if (cls === 'templar') { g.fillStyle = '#e8c040'; g.fillRect(11, 12 + dy, 26, 3); g.fillStyle = '#fff4c0'; g.fillRect(22, 10 + dy, 4, 6); }
-  // eyes and mouth carry the expression
-  const ey = 21 + dy; g.fillStyle = '#1a1210'; g.strokeStyle = '#1a1210'; g.lineWidth = 1.5;
-  if (out) { g.beginPath(); g.moveTo(15, ey); g.lineTo(21, ey); g.moveTo(27, ey); g.lineTo(33, ey); g.stroke(); }
-  else if (expr === 'wince') { g.beginPath(); g.moveTo(15, ey - 2); g.lineTo(20, ey); g.lineTo(15, ey + 2); g.moveTo(33, ey - 2); g.lineTo(28, ey); g.lineTo(33, ey + 2); g.stroke(); }
-  else if (expr === 'glad') { g.beginPath(); g.arc(18, ey + 1, 3, Math.PI, 0); g.moveTo(33, ey + 1); g.arc(30, ey + 1, 3, 0, Math.PI, true); g.stroke(); }
-  else {
-    g.fillStyle = '#f4f0e8'; g.fillRect(15, ey - 2, 6, 4); g.fillRect(27, ey - 2, 6, 4);
-    g.fillStyle = ['#3a5a80', '#4a3420', '#3a6a40'][face % 3]; g.fillRect(17, ey - 2, 3, 4); g.fillRect(29, ey - 2, 3, 4);
-    g.fillStyle = css(hair, 0.7); g.fillRect(14, ey - 5 + (expr === 'grim' ? 1 : 0), 8, 2); g.fillRect(26, ey - 5 + (expr === 'grim' ? 1 : 0), 8, 2);
+  if (cls === 'templar') { g.fillStyle = '#e8c040'; g.fillRect(cx - hw - 2, hy - 24, hw * 2 + 4, 5); g.fillStyle = '#fff4c0'; g.fillRect(cx - hw - 2, hy - 24, hw * 2 + 4, 1.5); ell(cx, hy - 22, 4, 4, '#3c8cd8'); ell(cx - 1, hy - 23, 1.4, 1.4, '#d0ecff'); }
+  // brows, eyes, nose, mouth carry the expression
+  const ey = hy - 3, grim = expr === 'grim', iris = ['#3a5a80', '#4a3420', '#3a6a40', '#5a5a62'][face % 4];
+  ell(cx - 11, ey, 8, 5, 'rgba(60,20,10,0.22)'); ell(cx + 11, ey, 8, 5, 'rgba(40,10,6,0.3)');
+  g.strokeStyle = css(hair, 0.6); g.lineWidth = 2.6; g.lineCap = 'round'; const bl = grim || expr === 'wince' ? 2.5 : 0;
+  g.beginPath(); g.moveTo(cx - 18, ey - 7 - bl * 0.3); g.quadraticCurveTo(cx - 11, ey - 10, cx - 5, ey - 7 + bl); g.moveTo(cx + 18, ey - 7 - bl * 0.3); g.quadraticCurveTo(cx + 11, ey - 10, cx + 5, ey - 7 + bl); g.stroke();
+  g.strokeStyle = '#1a100c'; g.lineWidth = 1.6;
+  if (out) { g.beginPath(); g.moveTo(cx - 16, ey); g.quadraticCurveTo(cx - 11, ey + 2, cx - 6, ey); g.moveTo(cx + 6, ey); g.quadraticCurveTo(cx + 11, ey + 2, cx + 16, ey); g.stroke(); }
+  else if (expr === 'wince') { g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 17, ey - 2); g.lineTo(cx - 7, ey + 1); g.lineTo(cx - 16, ey + 3); g.moveTo(cx + 17, ey - 2); g.lineTo(cx + 7, ey + 1); g.lineTo(cx + 16, ey + 3); g.stroke(); }
+  else for (const s of [-1, 1]) {
+    const ex = cx + s * 11, open = expr === 'glad' ? 2.2 : grim ? 2.4 : 3.2;
+    ell(ex, ey, 5.6, open, '#efe8dc'); ell(ex + 0.6, ey, 2.9, Math.min(open, 2.9), iris); ell(ex + 0.6, ey, 1.4, 1.4, '#0c0808'); ell(ex - 0.4, ey - 1, 0.8, 0.8, '#fff');
+    g.beginPath(); g.moveTo(ex - 6, ey + 0.5); g.quadraticCurveTo(ex, ey - open - 1.6, ex + 6, ey + 0.5); g.stroke();
+    g.strokeStyle = 'rgba(60,20,10,0.4)'; g.beginPath(); g.moveTo(ex - 5, ey + 1); g.quadraticCurveTo(ex, ey + open + 0.8, ex + 5, ey + 1); g.stroke(); g.strokeStyle = '#1a100c';
   }
-  g.strokeStyle = '#5a2018'; g.lineWidth = 1.6; g.beginPath();
-  if (expr === 'wince') { g.fillStyle = '#3a0c08'; g.ellipse(24, 33 + dy, 4, 3, 0, 0, 7); g.fill(); }
-  else if (expr === 'glad') { g.arc(24, 30 + dy, 5, 0.2, Math.PI - 0.2); g.stroke(); }
-  else if (out) { g.moveTo(20, 33); g.lineTo(28, 34); g.stroke(); }
-  else { g.moveTo(20, 32 + dy); g.lineTo(28, 32 + dy); g.stroke(); }
+  g.fillStyle = css(skin, 0.62, 0.7); g.beginPath(); g.moveTo(cx + 1, ey - 2); g.lineTo(cx + 5, ey + 13); g.lineTo(cx, ey + 15); g.fill();
+  g.fillStyle = css(skin, 1.2, 0.55); g.fillRect(cx - 2, ey - 1, 2, 12);
+  ell(cx - 3, ey + 14.5, 1.4, 1, 'rgba(40,10,6,0.6)'); ell(cx + 3.4, ey + 14.5, 1.4, 1, 'rgba(40,10,6,0.6)');
+  const my = hy + 19; g.lineWidth = 2;
+  if (expr === 'wince') { ell(cx, my + 1, 7, 4.5, '#3a0c08'); g.fillStyle = '#e8e0d0'; g.fillRect(cx - 5, my - 2.5, 10, 2); }
+  else if (expr === 'glad') { g.fillStyle = '#7a2c22'; g.beginPath(); g.moveTo(cx - 9, my - 2); g.quadraticCurveTo(cx, my + 8, cx + 9, my - 2); g.quadraticCurveTo(cx, my + 2, cx - 9, my - 2); g.fill(); g.fillStyle = '#e8e0d0'; g.fillRect(cx - 5, my - 0.5, 10, 1.6); }
+  else { g.strokeStyle = '#5a1e16'; g.beginPath(); g.moveTo(cx - 8, my + (grim ? 1 : 0)); g.quadraticCurveTo(cx, my + (grim ? -2 : out ? 2 : 0.6), cx + 8, my + (grim ? 1 : 0)); g.stroke(); ell(cx, my + 2.6, 5.5, 1.8, 'rgba(170,70,60,0.5)'); }
   g.restore();
-  // grain and posterize: the scanned look
+  // grain and a shallow colour depth: the scanned look
   const img = g.getImageData(0, 0, PW, PH), d = img.data;
   for (let i = 0; i < d.length; i += 4) {
-    const n = (r() - 0.5) * 34; let R = d[i] + n, G = d[i + 1] + n, B = d[i + 2] + n;
-    if (out) { const m = (R + G + B) / 3; R = lerp(R, m, 0.8) * 0.7; G = lerp(G, m, 0.8) * 0.7; B = lerp(B, m, 0.8) * 0.75; }
-    if (expr === 'wince') { R = R * 1.12 + 14; G *= 0.86; B *= 0.86; }
-    d[i] = Math.round(clamp(R, 0, 255) / 20) * 20; d[i + 1] = Math.round(clamp(G, 0, 255) / 20) * 20; d[i + 2] = Math.round(clamp(B, 0, 255) / 20) * 20;
+    const n = (r() - 0.5) * 22; let R = d[i] + n, G = d[i + 1] + n, B = d[i + 2] + n;
+    if (out) { const m = (R + G + B) / 3; R = lerp(R, m, 0.8) * 0.7; G = lerp(G, m, 0.8) * 0.7; B = lerp(B, m, 0.8) * 0.78; }
+    if (expr === 'wince') { R = R * 1.1 + 12; G *= 0.88; B *= 0.88; }
+    d[i] = Math.round(clamp(R, 0, 255) / 12) * 12; d[i + 1] = Math.round(clamp(G, 0, 255) / 12) * 12; d[i + 2] = Math.round(clamp(B, 0, 255) / 12) * 12;
   }
   g.putImageData(img, 0, 0);
   portraitCache.set(key, c); return c;
 }
-function drawPortrait(x, y, w, h, face, cls, expr) {
-  ctx.imageSmoothingEnabled = false; ctx.drawImage(portraitCanvas(face, cls, expr), x, y, w, h); ctx.imageSmoothingEnabled = true;
+function drawPortrait(x, y, w, h, face, cls, expr, oval) { // oval: clipped to an ellipse, for the frame's niches
+  if (oval) { ctx.save(); ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, 7); ctx.clip(); }
+  const im = faceImage(face, cls, expr); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(im || portraitCanvas(face, cls, expr), x, y, w, h);
+  if (oval) ctx.restore();
 }
 
 // ---- Item icons, drawn ----------------------------------------------------------------------
 const RARITY = [['Common', '#d8d0bc'], ['Fine', '#58c8ff'], ['Rare', '#ffb030']];
 function drawItemIcon(x, y, s, item) {
+  const pic = IMG.icon[item.id]; if (pic) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pic, x, y, s, s); return; }
   const g = ctx; g.save(); g.translate(x, y); g.scale(s / 40, s / 40);
   g.lineCap = 'round'; g.lineJoin = 'round';
   const metal = '#c8ccd6', wood = '#8a5a30', k = item.kind, t = item.type;
@@ -335,3 +397,19 @@ const SFX = {
   fall() { sTone(160, 40, 0.8, 'sine', 0.6); sNoise(0.5, 300, 60, 0.5); },
   nope() { sTone(160, 120, 0.1, 'square', 0.12); },
 };
+
+// ---- Packed art: photographs, cut-outs and models, unpacked once before the world is built ---------
+const IMG = { tex: {}, sprite: {}, face: {}, room: {}, icon: {} }, MODELS = {};
+const FACE_OF = { smith: 'orlen', master: 'varga', sage: 'ilmar', sister: 'maren', keeper: 'reeve' };
+function imgCanvas(im) { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); return c; }
+/** The photograph for a face: a hero's by number, a keeper's by trade; wincing or out cold when there is one. */
+function faceImage(face, cls, expr) { const base = FACE_OF[cls] || 'f' + (face % 8); return IMG.face[base + (expr === 'wince' ? '_wince' : expr === 'out' ? '_out' : '')] || IMG.face[base]; }
+/** Unpacks every picture and model in window.ART and window.ART_MODELS. Resolves when all are ready; a failed one is skipped. */
+function loadArt() {
+  const jobs = [], A = window.ART || {};
+  for (const grp of Object.keys(IMG)) for (const [k, v] of Object.entries(A[grp] || {})) jobs.push(new Promise(res => { const im = new Image(); im.onload = () => { IMG[grp][k] = im; res(); }; im.onerror = () => res(); im.src = v.src || v; }));
+  if (window.THREE_GLTFLoader) for (const [k, b64] of Object.entries(window.ART_MODELS || {})) jobs.push(new Promise(res => {
+    const bin = Uint8Array.from(atob(b64), ch => ch.charCodeAt(0)); new THREE_GLTFLoader().parse(bin.buffer, '', g => { MODELS[k] = g; res(); }, () => res());
+  }));
+  return Promise.all(jobs);
+}
