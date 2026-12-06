@@ -1,0 +1,13 @@
+like might and magic 6	first-person party of four with a portrait row, free roaming, town services and a dungeon, in an original world	evidence/play.png
+might and magic	the structure only: four heroes, one view, portraits along the bottom, trainers, guild, temple, shop; no names, art or maps taken	evidence/play.png
+mm6	party creation with class, stat points and starting skills; bright green-and-blue palette; earnest writing	evidence/create.png
+digitized photographs	every texture is made from layered noise with grain and uneven light so it reads as a scanned photo; portraits get the same treatment	evidence/play.png
+low-poly	world, props and monsters are built from few flat-shaded boxes and wedges	evidence/figures.png
+low poly	monsters are jointed low-poly 3D figures, never sprites	evidence/figures.png
+3D	a real 3D valley, town and mine drawn with WebGL	evidence/play.png
+first-person	the camera is the party's eyes; no body is drawn	evidence/play.png
+screen and texture filters	a post pass: reduced colour depth with ordered dither, bloom, grain, vignette (off only in the cheap check shots)	evidence/fight.png
+bright glowing particles	additive spark and glow particles that carry a moving light; loot beams	evidence/fight.png
+diagetic UI	carved stone frame, wooden and leather panels, no floating menus	evidence/party.png
+palette like mm6	saturated green hills, blue sky, warm stone, red roofs	evidence/play.png
+gore and dismemberment	blood decals that stay, severed limbs and heads, bodies that burst under strong spells	evidence/fight.png

@@ -1,0 +1,1 @@
+Nearest game: Might and Magic VI; this one differs in having no turn-based mode at all, an original world, classes, monsters and interface, one shared strike key that passes to the next ready hero, a front-two/rear-two order that decides who is struck, and killing blows that sever limbs and leave the pieces and the blood where they fall
